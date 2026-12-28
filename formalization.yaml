@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Catalan's Equation over the Remaining Norm-Euclidean Imaginary Quadratic Rings Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2]: Unified Arithmetic Elimination and Rational-Slope Chord Descent"
+  description: >-
+    Dependency-free Lean 4 (v4.37.1, importing only core Init) formalization
+    proving eight unconditional theorems and unconditional solution verification
+    for Catalan's equation alpha^m - beta^n = 1 (and signed generalized variants
+    epsilon * alpha^m + delta * beta^n = 1) uniformly across the three remaining
+    norm-Euclidean imaginary quadratic integer rings O_{-2} = Z[sqrt(-2)],
+    O_{-7} = Z[(1 + sqrt(-7))/2], and O_{-11} = Z[(1 + sqrt(-11))/2]
+    (completing the five-ring norm-Euclidean imaginary quadratic suite alongside
+    Z[zeta_3] and Z[i]), together with one conditional global completeness
+    implication in the second half of Theorem 9 explicitly parameterized by
+    ChThreeRingsResidualSpec. Specifically, in pure core Lean 4 (zero sorry,
+    zero Lean.ofReduceBool), we prove unconditionally: (1) parametric norm
+    multiplicativity, exact unit group O_d^x = {+1, -1}, and norm-Euclidean
+    division with remainder factor <= 15/16 < 1 across all three rings
+    (Theorem 1); (2) complete unit and mixed unit/non-unit solution trichotomy,
+    isolating the unique infinite mixed family (-1)^(2k+1) - (+-sqrt(-2))^2 = 1
+    in Z[sqrt(-2)] and proving zero unit or mixed solutions in O_{-7} and
+    O_{-11} with sharp norm lower bounds N >= 2 and N >= 3 (Theorem 2);
+    (3) impossibility of classical even-even Catalan alpha^(2k) - beta^(2l) = 1
+    contrasted with infinitely many unbounded-norm solutions to plus-signed
+    alpha^2 + beta^2 = 1 via Pell powers in all three rings (Theorem 3);
+    (4) elimination of all equal odd exponents epsilon * alpha^(2r+1) +
+    delta * beta^(2r+1) != 1 for every r >= 1 across all three rings via
+    norm-gap bounds and zero-division Lucas-Waring trace divisibility
+    (Theorem 4); (5) complete classification of all non-real-cube (2, 3)
+    solutions (beta.im != 0) to epsilon * alpha^2 + delta * beta^3 = 1 across
+    all three rings via rational 2-isogeny infinite descent on V^2 = U^3 +
+    sigma * Z^6 and a universal degree-4 rational-slope chord identity
+    (Theorem 5); (6) complete unrestricted classification of classical
+    alpha^2 - beta^3 = 1 over Z[sqrt(-2)] (2 solutions) and O_{-11} (6 solutions,
+    including the genuinely non-rational pairs (+-(13 + 8*omega_11), 6 + 2*omega_11)
+    and (+-(21 - 8*omega_11), 8 - 2*omega_11)) (Theorem 6); (7) complete
+    characterization of gamma_2^p - gamma_1^p = 2 for all odd primes p >= 5 in
+    O_{-7} and O_{-11}, at p = 5 in Z[sqrt(-2)] (isolating the Nagell-Ljunggren
+    3^5 - 2*11^2 = 1 root pair (-1 +- sqrt(-2), 1 +- sqrt(-2))), and for all
+    primes p == 3 (mod 4) >= 7 in Z[sqrt(-2)] (Theorem 7); and (8) unconditional
+    impossibility of epsilon * alpha^3 + delta * beta^p = 1 for all primes p >= 5
+    whenever gcd(beta, 3) = 1 via consecutive p-th power trace-norm squeezing
+    (Theorem 8). Theorem 9 verifies unconditionally all 34 non-unit classical
+    solutions (10 in Z[sqrt(-2)], 14 in O_{-7}, 10 in O_{-11}) plus the infinite
+    mixed family in Z[sqrt(-2)], and derives bidirectional global completeness
+    across all m, n >= 2 under ChThreeRingsResidualSpec.
+  authors:
+    - "Wenhan Xie"
+  license: "MIT"
+  responsible_maintainers:
+    - "Wenhan Xie"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D61"
+    - "11D41"
+    - "11R11"
+    - "11G05"
+    - "68V20"
+
+sources:
+  - title: "Catalan's Equation over the Remaining Norm-Euclidean Imaginary Quadratic Rings Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2]: Unified Arithmetic Elimination, Rational-Slope Chord Descent, and Lean 4 Formalization"
+    authors:
+      - "Wenhan Xie"
+    id: "https://github.com/xiewenhan228-create/euclidean-quadratic-catalan-lean4"
+    type: "paper"
+    location: "Accompanying manuscript paper/main.tex in this repository (Theorems 1.1-1.9, Propositions 4.1 and 4.2, and Lemmas 2.1 and 3.1)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Primary cyclotomic units and a proof of Catalan's conjecture"
+    authors:
+      - "Preda Mihăilescu"
+    id: "https://doi.org/10.1515/crll.2004.048"
+    type: "paper"
+    location: "Journal für die reine und angewandte Mathematik 572 (2004), 167-195"
+    relationship: "background"
+    note: >-
+      Proved that 3^2 - 2^3 = 1 is the unique nontrivial positive integer
+      solution to Catalan's equation x^m - y^n = 1 over Z; extended here to
+      the three remaining norm-Euclidean imaginary quadratic integer rings
+      Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2], where genuine
+      non-rational solutions and an infinite mixed unit/non-unit family emerge.
+    author_endorsement: "not-contacted"
+  - title: "Sur l'impossibilité, en nombres entiers, de l'équation x^m = y^2 + 1"
+    authors:
+      - "Victor-Amédée Lebesgue"
+    id: "https://zbmath.org/02975429"
+    type: "paper"
+    location: "Nouvelles Annales de Mathématiques (1) 9 (1850), 178-181"
+    relationship: "background"
+    note: >-
+      Initiated the cyclotomic factorization approach to y^2 + 1 = x^p over Z,
+      generalized here to the equal-prime difference-two equation
+      gamma_2^p - gamma_1^p = 2 across Z[sqrt(-2)], O_{-7}, and O_{-11}
+      (Theorem 7), capturing the exceptional p = 5 Nagell-Ljunggren solutions
+      in Z[sqrt(-2)].
+    author_endorsement: "not-contacted"
+  - title: "Google DeepMind formal-conjectures"
+    authors:
+      - "Google DeepMind Formal Conjectures Contributors"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: "website"
+    location: "FormalConjectures/Wikipedia/CatalansConjecture.lean"
+    relationship: "background"
+    note: >-
+      Benchmark repository tracking formalizations of Catalan's conjecture and
+      its quadratic-ring extensions in Lean 4.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000093&version=2"
+    relationship: "other"
+    note: >-
+      Companion dependency-free Lean 4 (v4.37.1) formalization of the generalized
+      signed Catalan equation over the Eisenstein integer ring Z[zeta_3] (d = -3)
+      by Wenhan Xie (PALOMAR-2026-12-22-000093 version 2, Zenodo DOI
+      10.5281/zenodo.25600132, hexagon:2612.05561).
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000233&version=1"
+    relationship: "other"
+    note: >-
+      Companion dependency-free Lean 4 (v4.37.1) formalization of the generalized
+      signed Catalan equation over the Gaussian integer ring Z[i] (d = -1)
+      by Wenhan Xie (PALOMAR-2026-12-24-000233 version 1, Zenodo DOI
+      10.5281/zenodo.25608569, hexagon:2612.07282).
+
+status:
+  scope: >-
+    Eight theorems (chal_thm1_norm_euclidean_and_units through
+    chal_thm8_no_mixed_3_p_coprime_three) and the first three clauses of
+    Theorem 9 (unconditional verification of all classical Catalan solutions
+    across Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2]) are
+    proved completely unconditionally without any open mathematical conjecture
+    in pure core Lean 4 (zero sorry, zero Lean.ofReduceBool, using only
+    propext, Quot.sound, and Classical.choice), while the fourth clause of
+    Theorem 9 (global bidirectional completeness across all m, n >= 2) is
+    proved as an explicit conditional implication parameterized on the
+    complementary higher-exponent and rank-1 twist regimes by
+    ChThreeRingsResidualSpec.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+      framework: "Lean 4 CLI / Lake"
+      tool_setup: "Human-directed AI-assisted Lean 4 proof authoring under Lean v4.37.1 module system and independent Python exhaustive verification"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Windows machine"
+      prompting_notes: "Parametric quadratic-ring Euclidean division, UFD coprime odd-power splitting, Lucas-Waring trace divisibility, rational 2-isogeny descent on V^2 = U^3 + sigma*Z^6, universal rational-slope chord quartic identity, and explicit isolation of ChThreeRingsResidualSpec"
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance was used under direct human direction and supervision for
+    coding the dependency-free Lean 4 modules, the auxiliary Python verification
+    script, and manuscript language polishing. Through direct author verification
+    performed independently of LLM-assisted drafting, all parts of this
+    contribution, including every mathematical definition, deductive argument,
+    explicit interface specification (ChThreeRingsResidualSpec), theorem
+    statement, verification script, and manuscript paragraph, have been checked,
+    verified, and completely understood line-by-line by the human author and
+    maintainer (Wenhan Xie), who assumes full and sole scholarly responsibility.
+
+fidelity:
+  divergences: >-
+    Exact 1-to-1 semantic match with Theorems 1.1-1.9 of the accompanying
+    manuscript (paper/main.tex). All three quadratic integer rings are
+    represented without loss of generality via the parametric integral basis
+    structure QInt t c = Z[theta] / (theta^2 - t*theta + c) with (t, c) in
+    {(0, 2), (1, 2), (1, 3)}, isomorphic to Z[sqrt(-2)], Z[(1 + sqrt(-7))/2],
+    and Z[(1 + sqrt(-11))/2] respectively. Challenge.lean imports only core
+    Init and uses purely equational arithmetic with zero division or modulo
+    operators.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Complete line-by-line human checking and understanding by Wenhan Xie of all
+    top-level definitions (QInt, ZSqrtNeg2, ZOmega7, ZOmega11, IsThreeRingParam,
+    IsNonReal23Sqrt2, IsNonReal23Omega7, IsNonReal23Omega11,
+    IsClassicalSolSqrt2, IsClassicalSolOmega7, IsClassicalSolOmega11,
+    ChThreeRingsResidualSpec), all nine Challenge/Solution theorems, all five
+    internal Lean 4 proof modules, and all manuscript proofs in paper/main.tex,
+    supplemented by AuditAxioms.lean and verification/verify_euclidean_catalan.py.
+
+alignment:
+  namespace: "EuclideanCatalanChallenge"
+  statements:
+    - source: "Theorem 1.1 (Parametric norm multiplicativity, unit group {+-1}, and norm-Euclidean division)"
+      lean: "EuclideanCatalanChallenge.chal_thm1_norm_euclidean_and_units"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof across (t, c) in {(0, 2), (1, 2), (1, 3)} with remainder factor <= 15/16 < 1"
+    - source: "Theorem 1.2 (Unit and mixed unit/non-unit solution trichotomy across the three rings)"
+      lean: "EuclideanCatalanChallenge.chal_thm2_unit_and_mixed_trichotomy"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional isolation of (-1)^(2k+1) - (+-sqrt(-2))^2 = 1 in Z[sqrt(-2)] and zero unit/mixed solutions in O_{-7}, O_{-11}"
+    - source: "Theorem 1.3 (Classical even-even impossibility vs plus-signed Pell infinitude)"
+      lean: "EuclideanCatalanChallenge.chal_thm3_even_even_and_pell_dichotomy"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof that alpha^(2k) - beta^(2l) != 1 while alpha^2 + beta^2 = 1 has unbounded-norm Pell solutions"
+    - source: "Theorem 1.4 (Elimination of all equal odd exponents epsilon * alpha^(2r+1) + delta * beta^(2r+1) != 1)"
+      lean: "EuclideanCatalanChallenge.chal_thm4_no_equal_odd_signed_catalan"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof for all r >= 1 across all three rings via norm-gap bounds and Lucas-Waring trace divisibility"
+    - source: "Theorem 1.5 (Complete classification of non-real-cube (2, 3) solutions with beta.im != 0)"
+      lean: "EuclideanCatalanChallenge.chal_thm5_nonreal_cube_2_3_all_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional classification across all three rings via 2-isogeny descent on V^2 = U^3 + sigma*Z^6 and universal rational-chord quartic"
+    - source: "Theorem 1.6 (Complete unrestricted classification of classical alpha^2 - beta^3 = 1 over Z[sqrt(-2)] and O_{-11})"
+      lean: "EuclideanCatalanChallenge.chal_thm6_classical_2_3_sqrt2_and_omega11"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof isolating 2 solutions in Z[sqrt(-2)] and 6 solutions in O_{-11}"
+    - source: "Theorem 1.7 (Characterization of gamma_2^p - gamma_1^p = 2 across all three rings)"
+      lean: "EuclideanCatalanChallenge.chal_thm7_odd_prime_diff_two_all_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof for all odd primes p >= 5 in O_{-7} and O_{-11}, p = 5 in Z[sqrt(-2)], and primes p == 3 (mod 4) >= 7 in Z[sqrt(-2)]"
+    - source: "Theorem 1.8 (Mixed {3, p} impossibility epsilon * alpha^3 + delta * beta^p != 1 when gcd(beta, 3) = 1)"
+      lean: "EuclideanCatalanChallenge.chal_thm8_no_mixed_3_p_coprime_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof for all primes p >= 5 across all three rings via consecutive p-th power trace-norm squeezing"
+    - source: "Theorem 1.9 (Unconditional classical solution verification and conditional global completeness)"
+      lean: "EuclideanCatalanChallenge.chal_thm9_global_classical_three_rings"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional forward verification across all 3 rings, plus bidirectional completeness under ChThreeRingsResidualSpec"
+
+acknowledgements: >-
+  Built purely on core Lean 4 (v4.37.1) without external library dependencies.

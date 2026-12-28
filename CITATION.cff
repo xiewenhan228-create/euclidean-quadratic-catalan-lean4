@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or mathematical proof suite, please cite it as below."
+type: software
+title: "Catalan's Equation over the Remaining Norm-Euclidean Imaginary Quadratic Rings Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2]: Unified Arithmetic Elimination, Rational-Slope Chord Descent, and Lean 4 Formalization"
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/xiewenhan228-create/euclidean-quadratic-catalan-lean4"
+authors:
+  - family-names: "Xie"
+    given-names: "Wenhan"
+    email: "xiewenhan228@gmail.com"
+    orcid: "https://orcid.org/0009-0003-1037-3361"
+    affiliation: "Independent Researcher, Langfang, Hebei 065600, China"
+keywords:
+  - "Catalan's equation"
+  - "norm-Euclidean imaginary quadratic fields"
+  - "exponential Diophantine equations"
+  - "elliptic curve 2-isogeny descent"
+  - "rational-slope chord method"
+  - "Lucas-Waring trace identities"
+  - "Lean 4 formalization"

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EuclideanCatalanChallenge.chal_thm1_norm_euclidean_and_units",
+    "EuclideanCatalanChallenge.chal_thm2_unit_and_mixed_trichotomy",
+    "EuclideanCatalanChallenge.chal_thm3_even_even_and_pell_dichotomy",
+    "EuclideanCatalanChallenge.chal_thm4_no_equal_odd_signed_catalan",
+    "EuclideanCatalanChallenge.chal_thm5_nonreal_cube_2_3_all_three",
+    "EuclideanCatalanChallenge.chal_thm6_classical_2_3_sqrt2_and_omega11",
+    "EuclideanCatalanChallenge.chal_thm7_odd_prime_diff_two_all_three",
+    "EuclideanCatalanChallenge.chal_thm8_no_mixed_3_p_coprime_three",
+    "EuclideanCatalanChallenge.chal_thm9_global_classical_three_rings"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
