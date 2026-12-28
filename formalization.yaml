@@ -65,9 +65,9 @@ sources:
   - title: "Catalan's Equation over the Remaining Norm-Euclidean Imaginary Quadratic Rings Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2]: Unified Arithmetic Elimination, Rational-Slope Chord Descent, and Lean 4 Formalization"
     authors:
       - "Wenhan Xie"
-    id: "https://github.com/xiewenhan228-create/euclidean-quadratic-catalan-lean4"
+    id: "https://doi.org/10.5281/zenodo.25725930"
     type: "paper"
-    location: "Accompanying manuscript paper/main.tex in this repository (Theorems 1.1-1.9, Propositions 4.1 and 4.2, and Lemmas 2.1 and 3.1)"
+    location: "Accompanying manuscript paper/main.tex in this repository and Hexagon preprint hexagon:2612.10561 (https://hexagonmath.org/2612.10561; Theorems 1.1-1.9, Propositions 4.1 and 4.2, and Lemmas 2.1 and 3.1)"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     author_endorsement: "participated"

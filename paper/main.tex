@@ -59,7 +59,7 @@ Among all imaginary quadratic fields $\Q(\sqrt{d})$ ($d < 0$ squarefree), exactl
 \medskip\noindent
 \textbf{2020 Mathematics Subject Classification:} Primary 11D61, 11R11; Secondary 11D41, 11G05, 68V20.\par\noindent
 \textbf{Keywords:} Catalan's equation, norm-Euclidean imaginary quadratic rings, rational $2$-isogeny infinite descent, rational-slope chord quartic, Lucas--Waring trace identities, Lean~4 formalization.\par\noindent
-\textbf{Formalization Archive:} \expandafter\url\expandafter{\RepoURL}.
+\textbf{Formalization Archive:} \expandafter\url\expandafter{\RepoURL}; Zenodo \texttt{DOI:10.5281/zenodo.25725930}; Hexagon preprint \texttt{hexagon:2612.10561}.
 \end{abstract}
 
 \section{Introduction and Statement of Main Results}\label{sec:intro}
@@ -238,7 +238,7 @@ Let $(t, c) \in \mathcal{P}$ and let $m = 2r + 1 \ge 1$ be odd (\texttt{coprimeQ
 \end{lemma}
 
 \begin{proof}
-Part (a) follows by strong induction on $\Nm(C)$: factoring an irreducible $\pi \mid C$ transfers $\pi^m$ entirely into $A$ or $B$ by Bézout coprimality, and at the base case $\Nm(C) = 1$ the units $u_i \in \{\pm 1\}$ satisfy $u_i = u_i^m$ because $m$ is odd. For (b), dividing $x, y \neq 0$ by common irreducible divisors reduces to $\gcd_{\Ocal_{t,c}}(x, y) = 1$, where $x^m = y^m$ forces $x^m \in \Ocal_{t,c}^\times$, so $\Nm(x)^m = \Nm(y)^m = 1 \implies x, y \in \{\pm 1\}$, and $(\pm 1)^m = \pm 1$ forces $x = y$.
+Part (a) follows by strong induction on $\Nm(C)$: factoring an irreducible $\pi \mid C$ transfers $\pi^m$ entirely into $A$ or $B$ by B\'ezout coprimality, and at the base case $\Nm(C) = 1$ the units $u_i \in \{\pm 1\}$ satisfy $u_i = u_i^m$ because $m$ is odd. For (b), dividing $x, y \neq 0$ by common irreducible divisors reduces to $\gcd_{\Ocal_{t,c}}(x, y) = 1$, where $x^m = y^m$ forces $x^m \in \Ocal_{t,c}^\times$, so $\Nm(x)^m = \Nm(y)^m = 1 \implies x, y \in \{\pm 1\}$, and $(\pm 1)^m = \pm 1$ forces $x = y$.
 \end{proof}
 
 \begin{proof}[Proof of Theorems~\ref{thm:units} and~\ref{thm:even-pell}]
@@ -409,7 +409,7 @@ Theorem~\ref{thm:global} combines kernel-checked forward verification of all $34
 \textbf{Module File} & \textbf{Verified Mathematical Contents (\texttt{Init} Only, Zero \texttt{sorry})} \\
 \midrule
 \texttt{Challenge.lean} & Standalone $224$-line specification (zero division/modulo) of \texttt{chal\_thm1}--\texttt{chal\_thm9} \\
-\texttt{EuclideanCatalan/Basic.lean} & Parametric $\Ocal_{t,c}$, Euclidean division ($\le 15/16$), Bézout GCD, UFD odd-power splitting (Thm.~\ref{thm:euclid}) \\
+\texttt{EuclideanCatalan/Basic.lean} & Parametric $\Ocal_{t,c}$, Euclidean division ($\le 15/16$), B\'ezout GCD, UFD odd-power splitting (Thm.~\ref{thm:euclid}) \\
 \texttt{EuclideanCatalan/UnitsEvenEqualOdd.lean} & Unit/mixed trichotomy, even-even vs.\ Pell, Lucas--Waring trace elimination (Thms.~\ref{thm:units}--\ref{thm:equal-odd}) \\
 \texttt{EuclideanCatalan/ChordAndTwoThree.lean} & Rational $2$-isogeny descent on $V^2 = U^3 + \sigma Z^6$, universal chord quartic, $(2, 3)$ (Thms.~\ref{thm:chord}--\ref{thm:classical-23}) \\
 \texttt{EuclideanCatalan/PrimeBranches.lean} & $\gamma_2^p - \gamma_1^p = 2$ across all $3$ rings and $\{3, p\}$ consecutive power squeezing (Thms.~\ref{thm:diff-two}--\ref{thm:mixed-3p}) \\
@@ -422,7 +422,7 @@ Theorem~\ref{thm:global} combines kernel-checked forward verification of all $34
 All nine theorems in \texttt{Solution.lean} compile cleanly under \texttt{leanprover/lean4:v4.37.1} with zero external library dependencies, zero \texttt{sorry}, zero \texttt{Lean.ofReduceBool}, and axiom footprint strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}$.
 
 \medskip\noindent
-\textbf{Data and Code Availability:} The complete \texttt{Lean~4} formalization, \texttt{Comparator} configuration, and auxiliary verification script are publicly archived under the MIT License at \expandafter\url\expandafter{\RepoURL}.
+\textbf{Data and Code Availability:} The complete \texttt{Lean~4} formalization, \texttt{Comparator} configuration, and auxiliary verification script are publicly archived under the MIT License at \expandafter\url\expandafter{\RepoURL} (Zenodo \texttt{DOI:10.5281/zenodo.25725930}; Hexagon preprint \texttt{hexagon:2612.10561}).
 
 \begin{thebibliography}{99}\small
 \bibitem{Catalan1844}

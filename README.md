@@ -3,9 +3,13 @@
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.37.1_(Init_only)-blue)](https://github.com/leanprover/lean4)
 [![Code License: MIT](https://img.shields.io/badge/Code_License-MIT-green.svg)](LICENSE)
 [![Manuscript: CC BY 4.0](https://img.shields.io/badge/Manuscript-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25725930.svg)](https://doi.org/10.5281/zenodo.25725930)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.10561-purple)](https://hexagonmath.org/2612.10561)
 
 - **Author**: Wenhan Xie (`Independent Researcher, Langfang, Hebei 065600, China`, ORCID: [0009-0003-1037-3361](https://orcid.org/0009-0003-1037-3361))
 - **Repository**: `https://github.com/xiewenhan228-create/euclidean-quadratic-catalan-lean4`
+- **Zenodo DOI**: [`10.5281/zenodo.25725930`](https://doi.org/10.5281/zenodo.25725930)
+- **Hexagon Preprint**: [`hexagon:2612.10561`](https://hexagonmath.org/2612.10561)
 
 Together with the companion formalizations over $\mathbb{Z}[\zeta_3]$ (`PALOMAR-2026-12-22-000093` v2) and $\mathbb{Z}[i]$ (`PALOMAR-2026-12-24-000233` v1), this repository completes a unified, **100% dependency-free Lean 4 (`v4.37.1`, `Init` only)** treatment across all five norm-Euclidean imaginary quadratic integer rings ($d \in \{-3, -1, -2, -7, -11\}$), unifying the remaining three non-cyclotomic rings via the parametric integral basis $\mathcal{O}_{t,c} = \mathbb{Z}[\theta]/(\theta^2 - t\theta + c)$:
 
