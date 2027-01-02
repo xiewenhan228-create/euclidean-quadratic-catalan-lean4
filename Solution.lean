@@ -80,7 +80,8 @@ def IsNonReal23Omega11 (ε δ : Int) (α β : ZOmega11) : Prop :=
   (ε = -1 ∧ ((β = ⟨δ, δ⟩ ∧ (α = ⟨0, 2⟩ ∨ α = ⟨0, -2⟩)) ∨
              (β = ⟨2 * δ, -δ⟩ ∧ (α = ⟨2, -2⟩ ∨ α = ⟨-2, 2⟩))))
 
-/-- Complete classical Catalan solution predicates (`α^m - β^n = 1`, `m, n ≥ 2`, `α, β ≠ 0`). -/
+/-- Cataloged verified classical Catalan solution predicates (`α^m - β^n = 1`, `m, n ≥ 2`, `α, β ≠ 0`;
+    global exhaustiveness requires `ChThreeRingsResidualSpec`). -/
 def IsClassicalSolSqrt2 (m n : Nat) (α β : ZSqrtNeg2) : Prop :=
   ((∃ k : Nat, 1 ≤ k ∧ m = 2 * k + 1) ∧ n = 2 ∧ α = ⟨-1, 0⟩ ∧ (β = ⟨0, 1⟩ ∨ β = ⟨0, -1⟩)) ∨
   (m = 2 ∧ n = 3 ∧ (α = ⟨3, 0⟩ ∨ α = ⟨-3, 0⟩) ∧ β = ⟨2, 0⟩) ∨
@@ -105,7 +106,8 @@ def IsClassicalSolOmega11 (m n : Nat) (α β : ZOmega11) : Prop :=
   (m = 3 ∧ n = 2 ∧ ((α = ⟨1, 1⟩ ∧ (β = ⟨0, 2⟩ ∨ β = ⟨0, -2⟩)) ∨
                     (α = ⟨2, -1⟩ ∧ (β = ⟨2, -2⟩ ∨ β = ⟨-2, 2⟩))))
 
-/-- Explicit residual interface isolating the remaining higher-exponent and rank-1 twist regimes. -/
+/-- Explicit residual interface isolating the remaining higher-exponent and low-exponent real-base
+    rank-1 twist regimes (including `(2, 3)` with `β.im = 0` in `ℤ[ω₇]`) required for global completeness. -/
 structure ChThreeRingsResidualSpec : Prop where
   residual_sqrt2 :
     ∀ (m n : Nat) (α β : ZSqrtNeg2),

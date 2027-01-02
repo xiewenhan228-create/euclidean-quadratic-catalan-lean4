@@ -8,9 +8,9 @@ public import EuclideanCatalan.PrimeBranches
 /-!
 # `EuclideanCatalan/MainTheorems.lean`
 
-Unconditional solution verification across all three rings (`34` non-unit solutions +
-`1` infinite mixed family in `ℤ[√-2]`) and global conditional completeness under
-`ThreeRingsResidualSpec` (Theorem 1.9).
+Unconditional forward verification of the 34 listed non-unit pairs and the `ℤ[√-2]`
+classical mixed family as verified solutions, together with conditional global completeness
+for nonzero bases (`α, β ≠ 0`) and exponents `m, n ≥ 2` under `ThreeRingsResidualSpec` (Theorem 1.9).
 -/
 
 namespace EuclideanCatalan
@@ -101,7 +101,8 @@ private theorem no_equal_exponents_classical {t c : Int} (hP : IsThreeRingParam 
     · have := congrArg QInt.re heq; simp at this ⊢; omega
     · have := congrArg QInt.im heq; simp at this ⊢; omega
 
-/-- **Theorem 1.9**: Unconditional forward solution verification + conditional global completeness. -/
+/-- **Theorem 1.9**: Unconditional forward verification of the 34 pairs and mixed family as solutions,
+    plus conditional global completeness for `α, β ≠ 0`, `m, n ≥ 2` under `ThreeRingsResidualSpec`. -/
 theorem thm9_global_classical_three_rings :
     (∀ {m n : Nat} {α β : ZSqrtNeg2}, IsClassicalSolSqrt2 m n α β → α ^ m - β ^ n = 1) ∧
     (∀ {m n : Nat} {α β : ZOmega7}, IsClassicalSolOmega7 m n α β → α ^ m - β ^ n = 1) ∧

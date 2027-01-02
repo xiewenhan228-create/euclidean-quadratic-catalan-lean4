@@ -83,7 +83,8 @@ def IsNonReal23Omega11 (ε δ : Int) (α β : ZOmega11) : Prop :=
   (ε = -1 ∧ ((β = ⟨δ, δ⟩ ∧ (α = ⟨0, 2⟩ ∨ α = ⟨0, -2⟩)) ∨
              (β = ⟨2 * δ, -δ⟩ ∧ (α = ⟨2, -2⟩ ∨ α = ⟨-2, 2⟩))))
 
-/-- Complete classical Catalan solution predicates (`α^m - β^n = 1`, `m, n ≥ 2`, `α, β ≠ 0`). -/
+/-- Cataloged verified classical Catalan solution predicates (`α^m - β^n = 1`, `m, n ≥ 2`, `α, β ≠ 0`;
+    global exhaustiveness requires `ChThreeRingsResidualSpec`). -/
 def IsClassicalSolSqrt2 (m n : Nat) (α β : ZSqrtNeg2) : Prop :=
   ((∃ k : Nat, 1 ≤ k ∧ m = 2 * k + 1) ∧ n = 2 ∧ α = ⟨-1, 0⟩ ∧ (β = ⟨0, 1⟩ ∨ β = ⟨0, -1⟩)) ∨
   (m = 2 ∧ n = 3 ∧ (α = ⟨3, 0⟩ ∨ α = ⟨-3, 0⟩) ∧ β = ⟨2, 0⟩) ∨
@@ -108,7 +109,8 @@ def IsClassicalSolOmega11 (m n : Nat) (α β : ZOmega11) : Prop :=
   (m = 3 ∧ n = 2 ∧ ((α = ⟨1, 1⟩ ∧ (β = ⟨0, 2⟩ ∨ β = ⟨0, -2⟩)) ∨
                     (α = ⟨2, -1⟩ ∧ (β = ⟨2, -2⟩ ∨ β = ⟨-2, 2⟩))))
 
-/-- Explicit residual interface isolating the remaining higher-exponent and rank-1 twist regimes. -/
+/-- Explicit residual interface isolating the remaining higher-exponent and low-exponent real-base
+    rank-1 twist regimes (including `(2, 3)` with `β.im = 0` in `ℤ[ω₇]`) required for global completeness. -/
 structure ChThreeRingsResidualSpec : Prop where
   residual_sqrt2 :
     ∀ (m n : Nat) (α β : ZSqrtNeg2),
@@ -126,14 +128,17 @@ structure ChThreeRingsResidualSpec : Prop where
       ¬(m = 2 ∧ n = 3) → ¬(m = 3 ∧ n = 2 ∧ α.im ≠ 0) →
       α ^ m - β ^ n = 1 → IsClassicalSolOmega11 m n α β
 
-/-- **Theorem 1.1 (Unconditional)**: Norm-Euclidean division, norm multiplicativity, and `O_dˣ = {±1}`. -/
+/-- **Theorem 1.1 (Unconditional)**: Norm multiplicativity, `O_dˣ = {±1}`, and norm-Euclidean division
+    guaranteeing a remainder of nonnegative norm strictly below the divisor norm (`0 ≤ norm ρ < norm β`). -/
 theorem chal_thm1_norm_euclidean_and_units {t c : Int} (hP : IsThreeRingParam t c) :
     (∀ x y : QInt t c, norm (x * y) = norm x * norm y) ∧
     (∀ u : QInt t c, IsUnitQ u ↔ (u = 1 ∨ u = -1)) ∧
     (∀ α β : QInt t c, β ≠ 0 → ∃ κ ρ : QInt t c, α = β * κ + ρ ∧ 0 ≤ norm ρ ∧ norm ρ < norm β) := by
   sorry
 
-/-- **Theorem 1.2 (Unconditional)**: Unit and mixed unit/non-unit solution trichotomy across the 3 rings. -/
+/-- **Theorem 1.2 (Unconditional)**: Unit-base classification for the classical difference equation
+    `α^m - β^n = 1` in `ℤ[√-2]` (isolating the unique classical mixed family) and unit-base exclusion
+    for `ε α^m + δ β^n = 1` across either choice of signs `ε, δ ∈ {±1}` in `ℤ[ω₇]` and `ℤ[ω₁₁]`. -/
 theorem chal_thm2_unit_and_mixed_trichotomy :
     (∀ {m n : Nat} {α β : ZSqrtNeg2}, 2 ≤ m → 2 ≤ n → α ≠ 0 → β ≠ 0 →
       ((α ^ m - β ^ n = 1 ∧ (IsUnitQ α ∨ IsUnitQ β)) ↔
@@ -171,7 +176,8 @@ theorem chal_thm5_nonreal_cube_2_3_all_three :
       (ofInt ε * (α ^ (2 : Nat)) + ofInt δ * (β ^ (3 : Nat)) = 1 ↔ IsNonReal23Omega11 ε δ α β)) := by
   sorry
 
-/-- **Theorem 1.6 (Unconditional)**: Unrestricted classical `α² - β³ = 1` over `ℤ[√-2]` and `ℤ[ω₁₁]`. -/
+/-- **Theorem 1.6 (Unconditional)**: Nonzero-base classification (`α ≠ 0, β ≠ 0`) of classical
+    `α² - β³ = 1` over `ℤ[√-2]` (`2` nonzero-base solutions) and `ℤ[ω₁₁]` (`6` nonzero-base solutions). -/
 theorem chal_thm6_classical_2_3_sqrt2_and_omega11 :
     (∀ {α β : ZSqrtNeg2}, α ≠ 0 → β ≠ 0 →
       (α ^ (2 : Nat) - β ^ (3 : Nat) = 1 ↔ ((α = ⟨3, 0⟩ ∨ α = ⟨-3, 0⟩) ∧ β = ⟨2, 0⟩))) ∧
@@ -205,9 +211,10 @@ theorem chal_thm8_no_mixed_3_p_coprime_three {t c : Int} (hP : IsThreeRingParam 
     ofInt ε * (α ^ (3 : Nat)) + ofInt δ * (β ^ p) ≠ 1 := by
   sorry
 
-/-- **Theorem 1.9 (Unconditional Solution Verification + Conditional Global Classification)**:
-    Unconditional forward verification of all classical Catalan solutions across all three rings,
-    and bidirectional completeness across all `m, n ≥ 2` under `ChThreeRingsResidualSpec`. -/
+/-- **Theorem 1.9 (Unconditional Solution Verification + Conditional Global Completeness)**:
+    Unconditional forward verification that the 34 listed non-unit pairs and the `ℤ[√-2]` classical
+    mixed family are verified solutions to `α^m - β^n = 1`, and conditional bidirectional completeness
+    for nonzero bases (`α, β ≠ 0`) and exponents `m, n ≥ 2` under `ChThreeRingsResidualSpec`. -/
 theorem chal_thm9_global_classical_three_rings :
     (∀ {m n : Nat} {α β : ZSqrtNeg2}, IsClassicalSolSqrt2 m n α β → α ^ m - β ^ n = 1) ∧
     (∀ {m n : Nat} {α β : ZOmega7}, IsClassicalSolOmega7 m n α β → α ^ m - β ^ n = 1) ∧

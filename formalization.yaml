@@ -5,46 +5,62 @@ project:
   name: "Catalan's Equation over the Remaining Norm-Euclidean Imaginary Quadratic Rings Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2]: Unified Arithmetic Elimination and Rational-Slope Chord Descent"
   description: >-
     Dependency-free Lean 4 (v4.37.1, importing only core Init) formalization
-    proving eight unconditional theorems and unconditional solution verification
-    for Catalan's equation alpha^m - beta^n = 1 (and signed generalized variants
-    epsilon * alpha^m + delta * beta^n = 1) uniformly across the three remaining
-    norm-Euclidean imaginary quadratic integer rings O_{-2} = Z[sqrt(-2)],
-    O_{-7} = Z[(1 + sqrt(-7))/2], and O_{-11} = Z[(1 + sqrt(-11))/2]
-    (completing the five-ring norm-Euclidean imaginary quadratic suite alongside
-    Z[zeta_3] and Z[i]), together with one conditional global completeness
-    implication in the second half of Theorem 9 explicitly parameterized by
+    proving eight unconditional elimination and classification theorems and
+    unconditionally verifying 34 non-unit pairs plus one classical mixed
+    infinite family as verified solutions to Catalan's equation alpha^m -
+    beta^n = 1 across the three remaining norm-Euclidean imaginary quadratic
+    integer rings O_{-2} = Z[sqrt(-2)], O_{-7} = Z[(1 + sqrt(-7))/2], and
+    O_{-11} = Z[(1 + sqrt(-11))/2] (completing the five-ring norm-Euclidean
+    imaginary quadratic suite alongside Z[zeta_3] and Z[i]), while proving
+    global completeness across all nonzero bases (alpha != 0, beta != 0) and
+    exponents m, n >= 2 conditionally under the explicit residual hypothesis
     ChThreeRingsResidualSpec. Specifically, in pure core Lean 4 (zero sorry,
     zero Lean.ofReduceBool), we prove unconditionally: (1) parametric norm
     multiplicativity, exact unit group O_d^x = {+1, -1}, and norm-Euclidean
-    division with remainder factor <= 15/16 < 1 across all three rings
-    (Theorem 1); (2) complete unit and mixed unit/non-unit solution trichotomy,
-    isolating the unique infinite mixed family (-1)^(2k+1) - (+-sqrt(-2))^2 = 1
-    in Z[sqrt(-2)] and proving zero unit or mixed solutions in O_{-7} and
-    O_{-11} with sharp norm lower bounds N >= 2 and N >= 3 (Theorem 2);
-    (3) impossibility of classical even-even Catalan alpha^(2k) - beta^(2l) = 1
+    division guaranteeing a remainder rho of nonnegative norm strictly below
+    the divisor norm (0 <= N(rho) < N(beta)) across all three rings (Theorem 1,
+    chal_thm1_norm_euclidean_and_units; the quantitative centered-rounding
+    bound 16 * N(rho) <= 15 * N(beta), i.e., remainder factor at most 15/16, is
+    established separately in EuclideanCatalan.euclidean_div_fifteen_sixteenths
+    and Remark 2.2); (2) unit-base classification with explicit per-ring sign
+    scope for nonzero bases and m, n >= 2 (Theorem 2): for the classical
+    difference equation alpha^m - beta^n = 1 over Z[sqrt(-2)], solutions with
+    alpha or beta a unit are uniquely the mixed family (-1)^(2k+1) -
+    (+-sqrt(-2))^2 = 1 (k >= 1), whereas over O_{-7} and O_{-11} the signed
+    equation epsilon * alpha^m + delta * beta^n = 1 admits no solutions with a
+    unit base for either choice of signs epsilon, delta in {+1, -1} (forcing
+    N(alpha), N(beta) >= 2 in O_{-7} and >= 3 in O_{-11}); (3) impossibility of
+    classical even-even Catalan alpha^(2k) - beta^(2l) = 1 for nonzero bases
     contrasted with infinitely many unbounded-norm solutions to plus-signed
     alpha^2 + beta^2 = 1 via Pell powers in all three rings (Theorem 3);
     (4) elimination of all equal odd exponents epsilon * alpha^(2r+1) +
-    delta * beta^(2r+1) != 1 for every r >= 1 across all three rings via
-    norm-gap bounds and zero-division Lucas-Waring trace divisibility
-    (Theorem 4); (5) complete classification of all non-real-cube (2, 3)
-    solutions (beta.im != 0) to epsilon * alpha^2 + delta * beta^3 = 1 across
-    all three rings via rational 2-isogeny infinite descent on V^2 = U^3 +
-    sigma * Z^6 and a universal degree-4 rational-slope chord identity
-    (Theorem 5); (6) complete unrestricted classification of classical
-    alpha^2 - beta^3 = 1 over Z[sqrt(-2)] (2 solutions) and O_{-11} (6 solutions,
-    including the genuinely non-rational pairs (+-(13 + 8*omega_11), 6 + 2*omega_11)
-    and (+-(21 - 8*omega_11), 8 - 2*omega_11)) (Theorem 6); (7) complete
-    characterization of gamma_2^p - gamma_1^p = 2 for all odd primes p >= 5 in
-    O_{-7} and O_{-11}, at p = 5 in Z[sqrt(-2)] (isolating the Nagell-Ljunggren
-    3^5 - 2*11^2 = 1 root pair (-1 +- sqrt(-2), 1 +- sqrt(-2))), and for all
-    primes p == 3 (mod 4) >= 7 in Z[sqrt(-2)] (Theorem 7); and (8) unconditional
-    impossibility of epsilon * alpha^3 + delta * beta^p = 1 for all primes p >= 5
-    whenever gcd(beta, 3) = 1 via consecutive p-th power trace-norm squeezing
-    (Theorem 8). Theorem 9 verifies unconditionally all 34 non-unit classical
-    solutions (10 in Z[sqrt(-2)], 14 in O_{-7}, 10 in O_{-11}) plus the infinite
-    mixed family in Z[sqrt(-2)], and derives bidirectional global completeness
-    across all m, n >= 2 under ChThreeRingsResidualSpec.
+    delta * beta^(2r+1) != 1 for every r >= 1 and nonzero bases across all
+    three rings via norm-gap bounds and zero-division Lucas-Waring trace
+    divisibility (Theorem 4); (5) complete classification of all non-real-cube
+    (2, 3) solutions (alpha != 0, beta.im != 0) to epsilon * alpha^2 +
+    delta * beta^3 = 1 across all three rings via rational 2-isogeny infinite
+    descent on V^2 = U^3 + sigma * Z^6 and a universal degree-4 rational-slope
+    chord identity (Theorem 5); (6) complete classification of nonzero-base
+    solutions (alpha != 0 and beta != 0, removing the beta.im != 0 restriction)
+    to classical alpha^2 - beta^3 = 1 over Z[sqrt(-2)] (2 nonzero-base
+    solutions) and O_{-11} (6 nonzero-base solutions, including the genuinely
+    non-rational pairs (+-(13 + 8*omega_11), 6 + 2*omega_11) and (+-(21 -
+    8*omega_11), 8 - 2*omega_11)) (Theorem 6); (7) complete characterization of
+    nonzero-base solutions to gamma_2^p - gamma_1^p = 2 for all odd primes
+    p >= 5 in O_{-7} and O_{-11}, at p = 5 in Z[sqrt(-2)] (isolating the
+    Nagell-Ljunggren 3^5 - 2*11^2 = 1 root pair (-1 +- sqrt(-2), 1 +-
+    sqrt(-2))), and for all primes p == 3 (mod 4) >= 7 in Z[sqrt(-2)]
+    (Theorem 7); and (8) unconditional impossibility of epsilon * alpha^3 +
+    delta * beta^p = 1 for all primes p >= 5 and nonzero bases whenever
+    gcd(beta, 3) = 1 via consecutive p-th power trace-norm squeezing
+    (Theorem 8). Theorem 9 unconditionally establishes that the 34 listed
+    non-unit pairs (10 in Z[sqrt(-2)], 14 in O_{-7}, 10 in O_{-11}) and the
+    mixed family (-1)^(2k+1) - (+-sqrt(-2))^2 = 1 in Z[sqrt(-2)] are verified
+    solutions to alpha^m - beta^n = 1, and proves global completeness for all
+    nonzero bases (alpha != 0, beta != 0) and exponents m, n >= 2 conditionally
+    under ChThreeRingsResidualSpec (which covers higher-exponent cases and
+    low-exponent real-base twists such as (2, 3) with a real cube base in
+    O_{-7}).
   authors:
     - "Wenhan Xie"
   license: "MIT"
@@ -83,7 +99,8 @@ sources:
       solution to Catalan's equation x^m - y^n = 1 over Z; extended here to
       the three remaining norm-Euclidean imaginary quadratic integer rings
       Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2], where genuine
-      non-rational solutions and an infinite mixed unit/non-unit family emerge.
+      non-rational verified solutions and a classical mixed unit/non-unit
+      infinite family emerge.
     author_endorsement: "not-contacted"
   - title: "Sur l'impossibilité, en nombres entiers, de l'équation x^m = y^2 + 1"
     authors:
@@ -131,15 +148,19 @@ status:
   scope: >-
     Eight theorems (chal_thm1_norm_euclidean_and_units through
     chal_thm8_no_mixed_3_p_coprime_three) and the first three clauses of
-    Theorem 9 (unconditional verification of all classical Catalan solutions
-    across Z[sqrt(-2)], Z[(1 + sqrt(-7))/2], and Z[(1 + sqrt(-11))/2]) are
-    proved completely unconditionally without any open mathematical conjecture
-    in pure core Lean 4 (zero sorry, zero Lean.ofReduceBool, using only
-    propext, Quot.sound, and Classical.choice), while the fourth clause of
-    Theorem 9 (global bidirectional completeness across all m, n >= 2) is
-    proved as an explicit conditional implication parameterized on the
-    complementary higher-exponent and rank-1 twist regimes by
-    ChThreeRingsResidualSpec.
+    Theorem 9 (unconditional forward verification that the 34 listed non-unit
+    pairs—10 in Z[sqrt(-2)], 14 in Z[(1 + sqrt(-7))/2], and 10 in
+    Z[(1 + sqrt(-11))/2]—together with the classical mixed family (-1)^(2k+1) -
+    (+-sqrt(-2))^2 = 1 in Z[sqrt(-2)] are verified solutions to alpha^m -
+    beta^n = 1) are proved completely unconditionally in pure core Lean 4 (zero
+    sorry, zero Lean.ofReduceBool, using only propext, Quot.sound, and
+    Classical.choice). Exhaustiveness (global bidirectional completeness for
+    all nonzero bases alpha != 0, beta != 0 and all exponents m, n >= 2) depends
+    on ChThreeRingsResidualSpec and is proved conditionally in the fourth
+    clause of Theorem 9 under ChThreeRingsResidualSpec, which covers higher-
+    exponent regimes as well as low-exponent real-base cases such as (2, 3)
+    with a real cube base in Z[(1 + sqrt(-7))/2] and (3, 2) with a real cube
+    base.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -180,7 +201,10 @@ fidelity:
     {(0, 2), (1, 2), (1, 3)}, isomorphic to Z[sqrt(-2)], Z[(1 + sqrt(-7))/2],
     and Z[(1 + sqrt(-11))/2] respectively. Challenge.lean imports only core
     Init and uses purely equational arithmetic with zero division or modulo
-    operators.
+    operators; the quantitative centered-rounding remainder bound
+    16 * norm rho <= 15 * norm beta (Remark 2.2) is proved separately in
+    EuclideanCatalan.euclidean_div_fifteen_sixteenths to supply the strict norm
+    decrease 0 <= norm rho < norm beta required by chal_thm1_norm_euclidean_and_units.
 
 review:
   status: "author-verified"
@@ -196,51 +220,51 @@ review:
 alignment:
   namespace: "EuclideanCatalanChallenge"
   statements:
-    - source: "Theorem 1.1 (Parametric norm multiplicativity, unit group {+-1}, and norm-Euclidean division)"
+    - source: "Theorem 1.1 (Parametric norm multiplicativity, unit group {+1, -1}, and norm-Euclidean division)"
       lean: "EuclideanCatalanChallenge.chal_thm1_norm_euclidean_and_units"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof across (t, c) in {(0, 2), (1, 2), (1, 3)} with remainder factor <= 15/16 < 1"
-    - source: "Theorem 1.2 (Unit and mixed unit/non-unit solution trichotomy across the three rings)"
+      note: "Unconditional proof across (t, c) in {(0, 2), (1, 2), (1, 3)} guaranteeing a remainder rho of nonnegative norm strictly below the divisor norm (0 <= norm rho < norm beta); the quantitative bound 16 * norm rho <= 15 * norm beta (factor <= 15/16) is established separately in EuclideanCatalan.euclidean_div_fifteen_sixteenths"
+    - source: "Theorem 1.2 (Unit-base classification for classical Catalan in Z[sqrt(-2)] and signed unit exclusion in O_{-7}, O_{-11})"
       lean: "EuclideanCatalanChallenge.chal_thm2_unit_and_mixed_trichotomy"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional isolation of (-1)^(2k+1) - (+-sqrt(-2))^2 = 1 in Z[sqrt(-2)] and zero unit/mixed solutions in O_{-7}, O_{-11}"
+      note: "Unconditional classification of nonzero unit-base solutions to the classical difference equation alpha^m - beta^n = 1 in Z[sqrt(-2)] as uniquely (-1)^(2k+1) - (+-sqrt(-2))^2 = 1 (k >= 1), and exclusion of nonzero unit-base solutions to epsilon * alpha^m + delta * beta^n = 1 for either choice of signs epsilon, delta in {+1, -1} in O_{-7} (norm >= 2) and O_{-11} (norm >= 3)"
     - source: "Theorem 1.3 (Classical even-even impossibility vs plus-signed Pell infinitude)"
       lean: "EuclideanCatalanChallenge.chal_thm3_even_even_and_pell_dichotomy"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof that alpha^(2k) - beta^(2l) != 1 while alpha^2 + beta^2 = 1 has unbounded-norm Pell solutions"
+      note: "Unconditional proof for nonzero bases that alpha^(2k) - beta^(2l) != 1 while alpha^2 + beta^2 = 1 has unbounded-norm Pell solutions"
     - source: "Theorem 1.4 (Elimination of all equal odd exponents epsilon * alpha^(2r+1) + delta * beta^(2r+1) != 1)"
       lean: "EuclideanCatalanChallenge.chal_thm4_no_equal_odd_signed_catalan"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof for all r >= 1 across all three rings via norm-gap bounds and Lucas-Waring trace divisibility"
-    - source: "Theorem 1.5 (Complete classification of non-real-cube (2, 3) solutions with beta.im != 0)"
+      note: "Unconditional proof for all r >= 1 and nonzero bases across all three rings via norm-gap bounds and Lucas-Waring trace divisibility"
+    - source: "Theorem 1.5 (Complete classification of non-real-cube (2, 3) solutions with alpha != 0 and beta.im != 0)"
       lean: "EuclideanCatalanChallenge.chal_thm5_nonreal_cube_2_3_all_three"
       module: "Challenge"
       status: "proved"
       note: "Unconditional classification across all three rings via 2-isogeny descent on V^2 = U^3 + sigma*Z^6 and universal rational-chord quartic"
-    - source: "Theorem 1.6 (Complete unrestricted classification of classical alpha^2 - beta^3 = 1 over Z[sqrt(-2)] and O_{-11})"
+    - source: "Theorem 1.6 (Complete nonzero-base classification of classical alpha^2 - beta^3 = 1 over Z[sqrt(-2)] and O_{-11})"
       lean: "EuclideanCatalanChallenge.chal_thm6_classical_2_3_sqrt2_and_omega11"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof isolating 2 solutions in Z[sqrt(-2)] and 6 solutions in O_{-11}"
-    - source: "Theorem 1.7 (Characterization of gamma_2^p - gamma_1^p = 2 across all three rings)"
+      note: "Unconditional classification requiring both bases to be nonzero (alpha != 0, beta != 0), isolating 2 nonzero-base solutions in Z[sqrt(-2)] and 6 nonzero-base solutions in O_{-11}"
+    - source: "Theorem 1.7 (Characterization of nonzero-base solutions to gamma_2^p - gamma_1^p = 2 across all three rings)"
       lean: "EuclideanCatalanChallenge.chal_thm7_odd_prime_diff_two_all_three"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof for all odd primes p >= 5 in O_{-7} and O_{-11}, p = 5 in Z[sqrt(-2)], and primes p == 3 (mod 4) >= 7 in Z[sqrt(-2)]"
+      note: "Unconditional proof for nonzero bases across all odd primes p >= 5 in O_{-7} and O_{-11}, p = 5 in Z[sqrt(-2)], and primes p == 3 (mod 4) >= 7 in Z[sqrt(-2)]"
     - source: "Theorem 1.8 (Mixed {3, p} impossibility epsilon * alpha^3 + delta * beta^p != 1 when gcd(beta, 3) = 1)"
       lean: "EuclideanCatalanChallenge.chal_thm8_no_mixed_3_p_coprime_three"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof for all primes p >= 5 across all three rings via consecutive p-th power trace-norm squeezing"
-    - source: "Theorem 1.9 (Unconditional classical solution verification and conditional global completeness)"
+      note: "Unconditional proof for all primes p >= 5 and nonzero bases across all three rings via consecutive p-th power trace-norm squeezing"
+    - source: "Theorem 1.9 (Unconditional verification of the 34 pairs and mixed family, and conditional global completeness under ChThreeRingsResidualSpec)"
       lean: "EuclideanCatalanChallenge.chal_thm9_global_classical_three_rings"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional forward verification across all 3 rings, plus bidirectional completeness under ChThreeRingsResidualSpec"
+      note: "Unconditional forward verification of the 34 listed non-unit pairs and the Z[sqrt(-2)] classical mixed family as verified solutions, together with conditional global completeness for nonzero bases (alpha != 0, beta != 0) and exponents m, n >= 2 assuming ChThreeRingsResidualSpec"
 
 acknowledgements: >-
   Built purely on core Lean 4 (v4.37.1) without external library dependencies.

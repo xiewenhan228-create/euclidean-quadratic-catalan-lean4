@@ -169,8 +169,58 @@ def verify_thm5_rational_chord() -> None:
     print("[PASS] Theorem 1.5 & 1.6: Universal rational-chord quartic filter isolates all 8 parameter hits")
 
 
+def verify_conjecture_heegner_odd_odd() -> None:
+    heegner = [
+        (-3, 1, 1), (-1, 0, 1), (-2, 0, 2), (-7, 1, 2), (-11, 1, 3),
+        (-19, 1, 5), (-43, 1, 11), (-67, 1, 17), (-163, 1, 41),
+    ]
+    norm_bound = 10_000
+    cap = 10**18
+    total_elems = 0
+    for d, t, c in heegner:
+        disc_abs = 4 * c - t * t
+        b_max = int(math.isqrt((4 * norm_bound) // disc_abs)) + 1
+        powers: dict[tuple[int, int], tuple[int, int, int]] = {}
+        for b in range(-b_max, b_max + 1):
+            rem = 4 * norm_bound - disc_abs * b * b
+            if rem < 0:
+                continue
+            s_max = int(math.isqrt(rem))
+            a_min = (-s_max - t * b) // 2 - 1
+            a_max = (s_max - t * b) // 2 + 1
+            for a in range(a_min, a_max + 1):
+                n_val = a * a + t * a * b + c * b * b
+                if n_val <= 1 or n_val > norm_bound:
+                    continue
+                total_elems += 1
+                x2a = a * a - c * b * b
+                x2b = 2 * a * b + t * b * b
+                ca, cb = a, b
+                nm = n_val
+                exp = 1
+                while True:
+                    exp += 2
+                    nm *= n_val * n_val
+                    if nm > cap:
+                        break
+                    ca, cb = ca * x2a - c * cb * x2b, ca * x2b + cb * x2a + t * cb * x2b
+                    powers[(ca, cb)] = (exp, a, b)
+        for (ca, cb), rhs_info in powers.items():
+            assert (ca + 1, cb) not in powers, (
+                f"Unexpected non-unit odd-odd solution in d={d}: {powers[(ca + 1, cb)]} vs {rhs_info}"
+            )
+    # Also check the Remark 6.4 sharpness witness in O_{-7}: omega_7^4 + (1 - omega_7)^4 = 1
+    w7 = QInt(1, 2, 0, 1)
+    assert (w7**4 + (QInt(1, 2, 1, 0) - w7)**4) == QInt(1, 2, 1, 0)
+    print(
+        f"[PASS] Conjecture 6.3: 0 non-unit odd-odd solutions across all 9 Heegner rings "
+        f"({total_elems} elements with 2 <= N <= {norm_bound}, N^(2k+1) <= 10^18)"
+    )
+
+
 if __name__ == "__main__":
     verify_thm1_euclidean()
     verify_thm2_3_4_7_8()
     verify_thm5_rational_chord()
+    verify_conjecture_heegner_odd_odd()
     print("ALL VERIFICATION CHECKS PASSED.")

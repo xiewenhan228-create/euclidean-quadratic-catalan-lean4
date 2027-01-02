@@ -15,8 +15,8 @@ quadratic rings `ℤ[√-2]`, `ℤ[(1 + √-7)/2]`, and `ℤ[(1 + √-11)/2]`:
    `E_σ(ℚ): V² = U³ + σ Z⁶` (`Z ≥ 1`, `σ ∈ {+1, -1}`);
 2. Universal rational-slope chord theorem `thm5_nonreal_cube_2_3_all_three` classifying all
    solutions with `β.im ≠ 0` to `ε α² + δ β³ = 1` across all three rings;
-3. Unrestricted classical `α² - β³ = 1` classification `thm6_classical_2_3_sqrt2_and_omega11`
-   over `ℤ[√-2]` and `ℤ[(1 + √-11)/2]`.
+3. Nonzero-base classical `α² - β³ = 1` classification (`α ≠ 0, β ≠ 0`) `thm6_classical_2_3_sqrt2_and_omega11`
+   over `ℤ[√-2]` (`2` nonzero-base solutions) and `ℤ[(1 + √-11)/2]` (`6` nonzero-base solutions).
 -/
 
 namespace EuclideanCatalan

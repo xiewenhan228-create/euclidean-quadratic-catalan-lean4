@@ -29,6 +29,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -54,7 +55,7 @@ Unified Arithmetic Elimination, Rational-Slope Chord Descent, and Lean~4 Formali
 \maketitle
 
 \begin{abstract}
-Among all imaginary quadratic fields $\Q(\sqrt{d})$ ($d < 0$ squarefree), exactly five rings of integers are norm-Euclidean: the two cyclotomic rings $\Z[\zeta_3]$ ($d = -3$) and $\Z[i]$ ($d = -1$), treated in companion formalizations, and the three non-cyclotomic rings $\Ocal_{-2} = \Z[\sqrt{-2}]$, $\Ocal_{-7} = \Z[(1 + \sqrt{-7})/2]$, and $\Ocal_{-11} = \Z[(1 + \sqrt{-11})/2]$. Unlike $\Z[\zeta_3]$ and $\Z[i]$, where nontrivial classical Catalan solutions are either absent or confined to simple unit twists of $3^2 - 2^3 = 1$, these three rings exhibit a rich arithmetic divergence: $\Z[\sqrt{-2}]$ admits an infinite mixed unit/non-unit family $(-1)^{2k+1} - (\pm\sqrt{-2})^2 = 1$ ($k \ge 1$) together with the degree-$5$ Nagell--Ljunggren pairs $(\pm 11\sqrt{-2})^2 - (-3)^5 = 1$ and the Mordell twist $(-23)^3 - (\pm 78\sqrt{-2})^2 = 1$; $\Ocal_{-7}$ admits $14$ non-unit classical solutions spanning four distinct integral points on $-7b^2 = u^3 + 1$ and four genuinely non-real cubic solutions; and $\Ocal_{-11}$ admits $10$ non-unit classical solutions including the large-coordinate pairs $(\pm(13 + 8\omega_{11}))^2 - (6 + 2\omega_{11})^3 = 1$ and $(\pm(21 - 8\omega_{11}))^2 - (8 - 2\omega_{11})^3 = 1$. Using the unified parametric representation $\Ocal_{t,c} = \Z[\theta]/(\theta^2 - t\theta + c)$ for $(t, c) \in \{(0, 2), (1, 2), (1, 3)\}$ ($\Delta = t^2 - 4c \in \{-8, -7, -11\}$), we prove eight unconditional theorems and verify all classical solutions in dependency-free \texttt{Lean~4} (\texttt{v4.37.1}, core \texttt{Init} only, zero \texttt{sorry}, zero \texttt{Lean.ofReduceBool}): (1) simultaneous norm-Euclidean division with remainder factor $\le 15/16 < 1$ and unit group $\{\pm 1\}$; (2) complete unit and mixed unit/non-unit trichotomy; (3) impossibility of classical $\alpha^{2k} - \beta^{2\ell} = 1$ contrasted with unbounded-norm Pell solutions to $\alpha^2 + \beta^2 = 1$; (4) elimination of $\varepsilon\alpha^{2r+1} + \delta\beta^{2r+1} = 1$ ($r \ge 1$) via norm-gap inequalities and zero-division Lucas--Waring trace divisibility; (5) complete classification of all non-real-cube $(2, 3)$ solutions ($\ImPart(\beta) \neq 0$) to $\varepsilon\alpha^2 + \delta\beta^3 = 1$ via rational $2$-isogeny descent on $V^2 = U^3 + \sigma Z^6$ and the universal degree-$4$ rational-chord equation $(4c - t^2)b^2 + \lambda^4 - 6x_0\lambda^2 + 8y_3\lambda - 3x_0^2 = 0$; (6) unrestricted classification of $\alpha^2 - \beta^3 = 1$ over $\Z[\sqrt{-2}]$ and $\Ocal_{-11}$; (7) characterization of $\gamma_2^p - \gamma_1^p = 2$ across odd primes $p \ge 5$; and (8) impossibility of $\varepsilon\alpha^3 + \delta\beta^p = 1$ ($p \ge 5$ prime) when $\gcd(\beta, 3) = 1$ via consecutive $p$-th power trace-norm squeezing. Theorem~9 establishes unconditional verification of all solutions and isolates global completeness under \texttt{ChThreeRingsResidualSpec}.
+Among all imaginary quadratic fields $\Q(\sqrt{d})$ ($d < 0$ squarefree), exactly five rings of integers are norm-Euclidean: the two cyclotomic rings $\Z[\zeta_3]$ ($d = -3$) and $\Z[i]$ ($d = -1$), treated in companion formalizations, and the three non-cyclotomic rings $\Ocal_{-2} = \Z[\sqrt{-2}]$, $\Ocal_{-7} = \Z[(1 + \sqrt{-7})/2]$, and $\Ocal_{-11} = \Z[(1 + \sqrt{-11})/2]$. Unlike $\Z[\zeta_3]$ (whose non-unit classical solutions come from $3^2 - 2^3 = 1$ and its ramified $(4, 3)$ promotion $9 = (1 + 2\zeta_3)^4$) and $\Z[i]$ (whose $12$ non-unit classical solutions at $(2, 3)$, $(3, 2)$, $(2, 5)$, and $(5, 2)$, including $(1 \mp 2i)^2 - (1 \pm i)^5 = 1$, were classified for an even prime exponent by Balasubramanian and Pandey), these three non-cyclotomic rings exhibit distinct arithmetic phenomena for the classical Catalan equation $\alpha^m - \beta^n = 1$ ($\alpha, \beta \neq 0$, $m, n \ge 2$): $\Z[\sqrt{-2}]$ admits the unique classical unit-base mixed family $(-1)^{2k+1} - (\pm\sqrt{-2})^2 = 1$ ($k \ge 1$) together with $10$ verified non-unit solutions including the degree-$5$ Nagell--Ljunggren pairs $(\pm 11\sqrt{-2})^2 - (-3)^5 = 1$ and the Mordell twist $(-23)^3 - (\pm 78\sqrt{-2})^2 = 1$; $\Ocal_{-7}$ admits $14$ verified non-unit classical solutions spanning four distinct integral points on $-7b^2 = u^3 + 1$ and four genuinely non-real cubic solutions; and $\Ocal_{-11}$ admits $10$ verified non-unit classical solutions including the large-coordinate pairs $(\pm(13 + 8\omega_{11}))^2 - (6 + 2\omega_{11})^3 = 1$ and $(\pm(21 - 8\omega_{11}))^2 - (8 - 2\omega_{11})^3 = 1$. Using the unified parametric representation $\Ocal_{t,c} = \Z[\theta]/(\theta^2 - t\theta + c)$ for $(t, c) \in \{(0, 2), (1, 2), (1, 3)\}$ ($\Delta = t^2 - 4c \in \{-8, -7, -11\}$), we prove eight unconditional theorems, verify the $34$ listed non-unit pairs and the $\Z[\sqrt{-2}]$ classical mixed family as solutions, and formalize conditional global completeness in dependency-free \texttt{Lean~4} (\texttt{v4.37.1}, core \texttt{Init} only, zero \texttt{sorry}, zero \texttt{Lean.ofReduceBool}): (1) simultaneous norm-Euclidean division guaranteeing a remainder of nonnegative norm strictly below the divisor norm ($0 \le \Nm(\rho) < \Nm(\beta)$) and unit group $\{\pm 1\}$ (with the quantitative centered-rounding bound $16\Nm(\rho) \le 15\Nm(\beta)$ proved separately in Remark~\ref{rem:euclid-bound}, \texttt{euclidean\_div\_fifteen\_sixteenths}); (2) unit-base classification isolating $(-1)^{2k+1} - (\pm\sqrt{-2})^2 = 1$ ($k \ge 1$) as the unique nonzero unit-base family for the classical difference equation $\alpha^m - \beta^n = 1$ in $\Z[\sqrt{-2}]$, while excluding nonzero unit bases for either choice of signs $\varepsilon, \delta \in \{\pm 1\}$ in $\varepsilon\alpha^m + \delta\beta^n = 1$ over $\Ocal_{-7}$ and $\Ocal_{-11}$; (3) impossibility of classical $\alpha^{2k} - \beta^{2\ell} = 1$ ($\alpha, \beta \neq 0$) contrasted with unbounded-norm Pell solutions to $\alpha^2 + \beta^2 = 1$; (4) elimination of $\varepsilon\alpha^{2r+1} + \delta\beta^{2r+1} = 1$ ($r \ge 1$, $\alpha, \beta \neq 0$) via norm-gap inequalities and zero-division Lucas--Waring trace divisibility; (5) complete classification of all non-real-cube $(2, 3)$ solutions ($\alpha \neq 0$, $\ImPart(\beta) \neq 0$) to $\varepsilon\alpha^2 + \delta\beta^3 = 1$ via rational $2$-isogeny descent on $V^2 = U^3 + \sigma Z^6$ and the universal degree-$4$ rational-chord equation $(4c - t^2)b^2 + \lambda^4 - 6x_0\lambda^2 + 8y_3\lambda - 3x_0^2 = 0$; (6) complete nonzero-base classification ($\alpha \neq 0, \beta \neq 0$) of classical $\alpha^2 - \beta^3 = 1$ over $\Z[\sqrt{-2}]$ ($2$ nonzero-base solutions) and $\Ocal_{-11}$ ($6$ nonzero-base solutions); (7) characterization of nonzero-base solutions to $\gamma_2^p - \gamma_1^p = 2$ for all odd primes $p \ge 5$ over $\Ocal_{-7}$ and $\Ocal_{-11}$, and for $p = 5$ together with all primes $p \equiv 3 \pmod 4$ ($p \ge 7$) over $\Z[\sqrt{-2}]$; and (8) impossibility of $\varepsilon\alpha^3 + \delta\beta^p = 1$ ($p \ge 5$ prime, $\alpha, \beta \neq 0$) when $\gcd(\beta, 3) = 1$ via consecutive $p$-th power trace-norm squeezing. Theorem~9 unconditionally establishes that the $34$ listed non-unit pairs and the $\Z[\sqrt{-2}]$ classical mixed family are verified solutions, and proves global completeness across all nonzero bases ($\alpha, \beta \neq 0$) and exponents $m, n \ge 2$ conditionally under \texttt{ChThreeRingsResidualSpec} (covering higher-exponent regimes and low-exponent real-base twists such as $(2, 3)$ with a real cube base in $\Ocal_{-7}$), motivating two explicit open conjectures: global completeness of the $34$-solution and mixed-family catalog across $\Ocal_{-2}, \Ocal_{-7}, \Ocal_{-11}$ (Conjecture~\ref{conj:three-rings-global}) and nonexistence of non-unit odd-odd signed Catalan solutions $\varepsilon\alpha^{2k+1} + \delta\beta^{2\ell+1} = 1$ ($k, \ell \ge 1$) across all nine class-number-one imaginary quadratic rings (Conjecture~\ref{conj:heegner-odd-odd}).
 
 \medskip\noindent
 \textbf{2020 Mathematics Subject Classification:} Primary 11D61, 11R11; Secondary 11D41, 11G05, 68V20.\par\noindent
@@ -78,7 +79,7 @@ Among all imaginary quadratic fields $K = \Q(\sqrt{d})$ ($d < 0$ squarefree), St
 \[
   d \in \{-3,\; -1,\; -2,\; -7,\; -11\}.
 \]
-In two companion dependency-free \texttt{Lean~4} formalizations, we analyzed the two cyclotomic members $\Z[\zeta_3]$ ($d = -3$, $|\Ocal_{-3}^\times| = 6$) \cite{Xie2026Eisenstein} and $\Z[i]$ ($d = -1$, $|\Ocal_{-1}^\times| = 4$) \cite{Xie2026Gaussian}. The present work completes the entire five-ring norm-Euclidean imaginary quadratic suite by unifying the remaining three non-cyclotomic rings in a single parametric theory and formalization:
+In two companion dependency-free \texttt{Lean~4} formalizations, we analyzed the two cyclotomic members $\Z[\zeta_3]$ ($d = -3$, $|\Ocal_{-3}^\times| = 6$) \cite{Xie2026Eisenstein} and $\Z[i]$ ($d = -1$, $|\Ocal_{-1}^\times| = 4$) \cite{Xie2026Gaussian}, building in the Gaussian case on Balasubramanian and Pandey's classification of $\alpha^p - \beta^q = 1$ when one prime exponent is even \cite[Theorem~1]{BalasubramanianPandey2011} (which yields $12$ non-unit classical solutions in $\Z[i]$, including the ramified degree-$5$ pairs $(\pm(1 \mp 2i))^2 - (1 \pm i)^5 = 1$ and $(-1 \pm i)^5 - (\pm(2 \mp i))^2 = 1$). The present work completes the entire five-ring norm-Euclidean imaginary quadratic suite by unifying the remaining three non-cyclotomic rings in a single parametric theory and formalization:
 \begin{align*}
   \Ocal_{-2} &= \Z[\sqrt{-2}] = \Z[\theta]/(\theta^2 + 2), && (t, c) = (0, 2),\quad \Delta = -8,\\
   \Ocal_{-7} &= \Z[\omega_7] = \Z[\theta]/(\theta^2 - \theta + 2), && (t, c) = (1, 2),\quad \Delta = -7,\quad \omega_7 = \tfrac{1 + \sqrt{-7}}{2},\\
@@ -88,32 +89,32 @@ In two companion dependency-free \texttt{Lean~4} formalizations, we analyzed the
 \begin{table}[htbp]
 \centering
 \small
-\caption{Panorama of classical Catalan's equation $\alpha^m - \beta^n = 1$ ($m, n \ge 2$, $\alpha, \beta \neq 0$) across all five norm-Euclidean imaginary quadratic rings $\Ocal_d$.}\label{tab:five-rings}
+\caption{Panorama of classical Catalan's equation $\alpha^m - \beta^n = 1$ ($m, n \ge 2$, $\alpha, \beta \neq 0$) across all five norm-Euclidean imaginary quadratic rings $\Ocal_d$. For $d \in \{-2, -7, -11\}$, the listed pairs and classical mixed family are unconditionally verified solutions, while global exhaustiveness across all $\alpha, \beta \neq 0$ and $m, n \ge 2$ is conditional on \texttt{ChThreeRingsResidualSpec} (Theorem~\ref{thm:global}).}\label{tab:five-rings}
 \vspace{4pt}
 \begin{tabular}{@{}llllp{0.34\textwidth}@{}}
 \toprule
-\textbf{Ring $\Ocal_d$} & \textbf{$\Delta$} & \textbf{$|\Ocal_d^\times|$} & \textbf{Eucl.\ Ratio} & \textbf{Classical Catalan Solutions ($\alpha^m - \beta^n = 1$)} \\
+\textbf{Ring $\Ocal_d$} & \textbf{$\Delta$} & \textbf{$|\Ocal_d^\times|$} & \textbf{Eucl.\ Ratio} & \textbf{Classical Catalan Solutions ($\alpha^m - \beta^n = 1$, $\alpha, \beta \neq 0$)} \\
 \midrule
-$\Z[\zeta_3]$ ($d=-3$) \cite{Xie2026Eisenstein} & $-3$ & $6$ & $1/3$ (std.\ $3/4$) & Infinite pure-unit families ($\zeta_6^a, \zeta_6^b$); \textbf{$2$} non-unit pairs $(\pm 3, 2)$ \\
-$\Z[i]$ ($d=-1$) \cite{Xie2026Gaussian} & $-4$ & $4$ & $1/2$ & $0$ unit/mixed solutions; \textbf{$4$} non-unit pairs $(\pm 3, 2)$ and $(-2, \pm 3i)$ \\
-$\Z[\sqrt{-2}]$ ($d=-2$) [Here] & $-8$ & $2$ & $3/4$ & $1$ infinite mixed family $(-1)^{2k+1} - (\pm\theta)^2 = 1$; \textbf{$10$} non-unit pairs (incl.\ $(2, 5)$) \\
-$\Z[\omega_7]$ ($d=-7$) [Here] & $-7$ & $2$ & $4/7$ ($11/16$) & $0$ unit/mixed solutions; \textbf{$14$} non-unit pairs ($12$ at $(2, 3)$, $2$ at $(3, 2)$) \\
-$\Z[\omega_{11}]$ ($d=-11$) [Here] & $-11$ & $2$ & $15/16$ & $0$ unit/mixed solutions; \textbf{$10$} non-unit pairs ($6$ at $(2, 3)$, $4$ at $(3, 2)$) \\
+$\Z[\zeta_3]$ ($d=-3$) \cite{Xie2026Eisenstein} & $-3$ & $6$ & $1/3$ (std.\ $3/4$) & Infinite pure-unit families ($\zeta_6^a, \zeta_6^b$); \textbf{$12$} non-unit pairs at $(2, 3)$ and $(4, 3)$ \\
+$\Z[i]$ ($d=-1$) \cite{BalasubramanianPandey2011,Xie2026Gaussian} & $-4$ & $4$ & $1/2$ & $0$ unit/mixed solutions; \textbf{$12$} non-unit pairs at $(2, 3)$, $(3, 2)$, $(2, 5)$, $(5, 2)$ \\
+$\Z[\sqrt{-2}]$ ($d=-2$) [Here] & $-8$ & $2$ & $3/4$ & Unique classical mixed family $(-1)^{2k+1} - (\pm\theta)^2 = 1$; \textbf{$10$} verified non-unit pairs (incl.\ $(2, 5)$) \\
+$\Z[\omega_7]$ ($d=-7$) [Here] & $-7$ & $2$ & $4/7$ ($11/16$) & $0$ unit/mixed solutions (any signs); \textbf{$14$} verified non-unit pairs ($12$ at $(2, 3)$, $2$ at $(3, 2)$) \\
+$\Z[\omega_{11}]$ ($d=-11$) [Here] & $-11$ & $2$ & $15/16$ & $0$ unit/mixed solutions (any signs); \textbf{$10$} verified non-unit pairs ($6$ at $(2, 3)$, $4$ at $(3, 2)$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Table~\ref{tab:five-rings} highlights why the three non-cyclotomic rings $\Ocal_{-2}$, $\Ocal_{-7}$, and $\Ocal_{-11}$ cannot be treated by minor modifications of cyclotomic $\Z[\zeta_3]$ or $\Z[i]$ arguments:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
-  \item \textbf{Failure of modulo-$2$ trace parity in $\Delta \equiv 1 \pmod 8, \pmod 4$:} Over $\Z[i]$, equal odd exponents $\gamma_2^k - \gamma_1^k = 1$ immediately force $\Nm(\gamma_2) \neq \Nm(\gamma_1)$ because $\Nm(y + 1) - \Nm(y) = 2\RePart(y) + 1$ is odd. Over $\Ocal_{-7}$ and $\Ocal_{-11}$ ($t = 1$), however, $\Nm(y + 1) - \Nm(y) = \Tr(y) + 1 = 2\RePart(y) + \ImPart(y) + 1$ \emph{can vanish} whenever $\Tr(y) = -1$! Eliminating the equal-norm locus $\Nm(\gamma_2) = \Nm(\gamma_1)$ across all odd primes $p \ge 3$ requires an exact zero-division Lucas--Waring trace divisibility analysis (Theorem~\ref{thm:equal-odd}).
+  \item \textbf{Failure of modulo-$2$ trace parity in $\Delta \equiv 1 \pmod 8, \pmod 4$:} Over $\Z[i]$, equal odd exponents $\gamma_2^k - \gamma_1^k = 1$ immediately force $\Nm(\gamma_2) \neq \Nm(\gamma_1)$ because $\Nm(y + 1) - \Nm(y) = 2\RePart(y) + 1$ is odd. Over $\Ocal_{-7}$ and $\Ocal_{-11}$ ($t = 1$), however, $\Nm(y + 1) - \Nm(y) = \Tr(y) + 1 = 2\RePart(y) + \ImPart(y) + 1$ \emph{can vanish} whenever $\Tr(y) = -1$! Eliminating the equal-norm locus $\Nm(\gamma_2) = \Nm(\gamma_1)$ across all odd exponents $2r + 1 \ge 3$ directly without residue-field division is carried out via an exact zero-division Lucas--Waring trace divisibility analysis (Theorem~\ref{thm:equal-odd}; compare Balasubramanian and Pandey \cite[Lemma~1]{BalasubramanianPandey2009} for prime exponents, discussed in Remark~\ref{rem:bp09}).
   \item \textbf{Breakdown of pure-square sign absorption for even exponents:} Unlike $\Z[i]$ (where $-1 = i^2$ turns $\alpha^2 + \beta^2 = 1$ into a difference of squares), $-1$ is not a square in $\Ocal_{-2}, \Ocal_{-7}, \Ocal_{-11}$; consequently, classical $\alpha^{2k} - \beta^{2\ell} = 1$ has \emph{no} nonzero solutions whereas plus-signed $\alpha^2 + \beta^2 = 1$ admits \emph{infinitely many} solutions of arbitrarily large norm generated by the real Pell equations $a^2 - |d|b^2 = 1$ (Theorem~\ref{thm:even-pell}).
-  \item \textbf{Emergence of higher-degree $(2, 5)$ and genuinely non-rational $(2, 3), (3, 2)$ solutions:} Over $\Z[\sqrt{-2}]$, the exceptional Nagell--Ljunggren identity $3^5 - 2\cdot 11^2 = 243 - 242 = 1$ \cite{Nagell1921,Ljunggren1943} manifests as $(\pm 11\sqrt{-2})^2 - (-3)^5 = 1$, arising directly from the non-trivial fifth-power difference $(1 \pm \sqrt{-2})^5 - (-1 \pm \sqrt{-2})^5 = 2$ (Theorem~\ref{thm:diff-two}). Simultaneously, our universal rational-slope chord quartic (Theorem~\ref{thm:chord}) uncovers non-real cubic solutions in every one of the three rings, including coordinates as large as $(\pm(21 - 8\omega_{11}), 8 - 2\omega_{11})$ of norm $505$ and $68$ in $\Ocal_{-11}$.
+  \item \textbf{Emergence of higher-degree $(2, 5)$ and genuinely non-rational $(2, 3), (3, 2)$ solutions:} Over $\Z[\sqrt{-2}]$, the exceptional Nagell--Ljunggren identity $3^5 - 2\cdot 11^2 = 243 - 242 = 1$ \cite{Nagell1921,Ljunggren1943,Patel2021} manifests as $(\pm 11\sqrt{-2})^2 - (-3)^5 = 1$, arising directly from the non-trivial fifth-power difference $(1 \pm \sqrt{-2})^5 - (-1 \pm \sqrt{-2})^5 = 2$ (Theorem~\ref{thm:diff-two} and Remark~\ref{rem:patel}). Simultaneously, our universal rational-slope chord quartic (Theorem~\ref{thm:chord}) uncovers non-real cubic solutions in every one of the three rings, including coordinates as large as $(\pm(21 - 8\omega_{11}), 8 - 2\omega_{11})$ of norm $505$ and $68$ in $\Ocal_{-11}$.
 \end{enumerate}
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Complete catalog of classical Catalan solutions $\alpha^m - \beta^n = 1$ ($m, n \ge 2$, $\alpha, \beta \neq 0$) in $\Ocal_{-2}$, $\Ocal_{-7}$, and $\Ocal_{-11}$, expressed in the basis $a + b\theta$ ($\theta \in \{\sqrt{-2}, \omega_7, \omega_{11}\}$).}\label{tab:all-solutions}
+\caption{Catalog of verified nonzero-base solutions to the classical Catalan equation $\alpha^m - \beta^n = 1$ ($m, n \ge 2$, $\alpha, \beta \neq 0$) in $\Ocal_{-2}$, $\Ocal_{-7}$, and $\Ocal_{-11}$, expressed in the basis $a + b\theta$ ($\theta \in \{\sqrt{-2}, \omega_7, \omega_{11}\}$); global exhaustiveness across all $\alpha, \beta \neq 0$ and $m, n \ge 2$ holds conditionally under \texttt{ChThreeRingsResidualSpec} (Theorem~\ref{thm:global}).}\label{tab:all-solutions}
 \vspace{4pt}
 \begin{tabular}{@{}lllp{0.42\textwidth}p{0.24\textwidth}@{}}
 \toprule
@@ -146,16 +147,16 @@ For every $(t, c) \in \mathcal{P}$:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
   \item $\Nm(xy) = \Nm(x)\Nm(y)$ for all $x, y \in \Ocal_{t,c}$;
   \item the unit group satisfies $\Ocal_{t,c}^\times = \{+1, -1\}$; and
-  \item for all $\alpha, \beta \in \Ocal_{t,c}$ with $\beta \neq 0$, there exist $\kappa, \rho \in \Ocal_{t,c}$ such that $\alpha = \beta\kappa + \rho$ and $0 \le \Nm(\rho) \le \frac{15}{16}\Nm(\beta) < \Nm(\beta)$.
+  \item for all $\alpha, \beta \in \Ocal_{t,c}$ with $\beta \neq 0$, there exist $\kappa, \rho \in \Ocal_{t,c}$ such that $\alpha = \beta\kappa + \rho$ and $0 \le \Nm(\rho) < \Nm(\beta)$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Unconditional Unit and Mixed Solution Trichotomy; \texttt{chal\_thm2}]\label{thm:units}
+\begin{theorem}[Unconditional Unit-Base Classification; \texttt{chal\_thm2}]\label{thm:units}
 Let $m, n \ge 2$ and $\alpha, \beta \neq 0$.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
-  \item Over $\Z[\sqrt{-2}]$, $\alpha^m - \beta^n = 1$ with $\alpha \in \Ocal_{-2}^\times$ or $\beta \in \Ocal_{-2}^\times$ holds if and only if $m = 2k + 1$ ($k \ge 1$), $n = 2$, $\alpha = -1$, and $\beta \in \{\sqrt{-2}, -\sqrt{-2}\}$.
-  \item Over $\Ocal_{-7}$, no solution to $\varepsilon\alpha^m + \delta\beta^n = 1$ ($\varepsilon, \delta \in \{\pm 1\}$) has $\alpha$ or $\beta$ a unit; every solution satisfies $\Nm(\alpha) \ge 2$ and $\Nm(\beta) \ge 2$.
-  \item Over $\Ocal_{-11}$, no solution to $\varepsilon\alpha^m + \delta\beta^n = 1$ ($\varepsilon, \delta \in \{\pm 1\}$) has $\alpha$ or $\beta$ a unit; every solution satisfies $\Nm(\alpha) \ge 3$ and $\Nm(\beta) \ge 3$.
+  \item For the classical difference equation $\alpha^m - \beta^n = 1$ over $\Z[\sqrt{-2}]$, a solution has $\alpha \in \Ocal_{-2}^\times$ or $\beta \in \Ocal_{-2}^\times$ if and only if $m = 2k + 1$ ($k \ge 1$), $n = 2$, $\alpha = -1$, and $\beta \in \{\sqrt{-2}, -\sqrt{-2}\}$ (so this mixed family is the unique unit-base family for the classical equation).
+  \item For the signed equation $\varepsilon\alpha^m + \delta\beta^n = 1$ over $\Ocal_{-7}$ and either choice of signs $\varepsilon, \delta \in \{\pm 1\}$, no solution has $\alpha$ or $\beta$ a unit; every nonzero-base solution satisfies $\Nm(\alpha) \ge 2$ and $\Nm(\beta) \ge 2$.
+  \item For the signed equation $\varepsilon\alpha^m + \delta\beta^n = 1$ over $\Ocal_{-11}$ and either choice of signs $\varepsilon, \delta \in \{\pm 1\}$, no solution has $\alpha$ or $\beta$ a unit; every nonzero-base solution satisfies $\Nm(\alpha) \ge 3$ and $\Nm(\beta) \ge 3$.
 \end{enumerate}
 \end{theorem}
 
@@ -183,11 +184,11 @@ Let $\varepsilon, \delta \in \{\pm 1\}$, $\alpha \neq 0$, and $\ImPart(\beta) \n
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Unconditional Unrestricted Classical $(2, 3)$ over $\Ocal_{-2}$ and $\Ocal_{-11}$; \texttt{chal\_thm6}]\label{thm:classical-23}
-For nonzero $\alpha, \beta$:
+\begin{theorem}[Unconditional Nonzero-Base Classical $(2, 3)$ Classification over $\Ocal_{-2}$ and $\Ocal_{-11}$; \texttt{chal\_thm6}]\label{thm:classical-23}
+For nonzero bases $\alpha \neq 0$ and $\beta \neq 0$ (excluding the zero-base triples $(\pm 1, 0)$ and $(0, -1)$):
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
-  \item over $\Z[\sqrt{-2}]$, $\alpha^2 - \beta^3 = 1 \iff (\alpha, \beta) \in \{(\pm 3, 2)\}$;
-  \item over $\Ocal_{-11}$, $\alpha^2 - \beta^3 = 1 \iff (\alpha, \beta) \in \{(\pm 3, 2),\; (\pm(13+8\omega_{11}), 6+2\omega_{11}),\; (\pm(21-8\omega_{11}), 8-2\omega_{11})\}$.
+  \item over $\Z[\sqrt{-2}]$, $\alpha^2 - \beta^3 = 1$ has exactly $2$ nonzero-base solutions, namely $(\alpha, \beta) \in \{(\pm 3, 2)\}$;
+  \item over $\Ocal_{-11}$, $\alpha^2 - \beta^3 = 1$ has exactly $6$ nonzero-base solutions, namely $(\alpha, \beta) \in \{(\pm 3, 2),\; (\pm(13+8\omega_{11}), 6+2\omega_{11}),\; (\pm(21-8\omega_{11}), 8-2\omega_{11})\}$.
 \end{enumerate}
 \end{theorem}
 
@@ -208,7 +209,7 @@ For every $(t, c) \in \mathcal{P}$, every prime $p \ge 5$, all signs $\varepsilo
 \end{theorem}
 
 \begin{theorem}[Unconditional Solution Verification and Conditional Global Completeness; \texttt{chal\_thm9}]\label{thm:global}
-Every pair $(m, n, \alpha, \beta)$ listed in Table~\ref{tab:all-solutions} unconditionally satisfies $\alpha^m - \beta^n = 1$ across $\Ocal_{-2}, \Ocal_{-7}, \Ocal_{-11}$. Conversely, under the explicit residual interface \texttt{ChThreeRingsResidualSpec} (Definition~\ref{def:residual-spec}) covering the complementary higher-exponent and rank-$1$ rational-twist regimes, Table~\ref{tab:all-solutions} exhausts all nonzero solutions to $\alpha^m - \beta^n = 1$ for $m, n \ge 2$ across all three rings.
+Every pair $(m, n, \alpha, \beta)$ listed in Table~\ref{tab:all-solutions} (comprising $34$ non-unit pairs together with the classical mixed family $(-1)^{2k+1} - (\pm\sqrt{-2})^2 = 1$, $k \ge 1$, in $\Z[\sqrt{-2}]$) is unconditionally a verified solution to $\alpha^m - \beta^n = 1$ across $\Ocal_{-2}, \Ocal_{-7}, \Ocal_{-11}$. Conversely, under the explicit residual hypothesis \texttt{ChThreeRingsResidualSpec} (Definition~\ref{def:residual-spec})---covering the complementary higher-exponent regimes as well as low-exponent real-base twists such as $(2, 3)$ with $\ImPart(\beta) = 0$ in $\Ocal_{-7}$ and $(3, 2)$ with $\ImPart(\alpha) = 0$---Table~\ref{tab:all-solutions} exhausts all nonzero-base solutions ($\alpha \neq 0, \beta \neq 0$) to $\alpha^m - \beta^n = 1$ for $m, n \ge 2$ across all three rings.
 \end{theorem}
 
 \section{Parametric Euclidean Division, Units, and Unique Factorization}\label{sec:basic}
@@ -224,7 +225,7 @@ For Euclidean division, let $\alpha, \beta \in \Ocal_{t,c}$ with $\beta \neq 0$,
 \[
   16 M \Nm(\rho) = 4 \cdot 4\Nm(\rho\overline{\beta}) = 4 s_0^2 + D \cdot (4 r_1^2) \le 4 M^2 + 11 M^2 = 15 M^2 < 16 M^2,
 \]
-giving $0 \le \Nm(\rho) \le \frac{15}{16}\Nm(\beta) < \Nm(\beta)$ simultaneously across all three rings.
+giving $16\Nm(\rho) \le 15\Nm(\beta)$ and therefore $0 \le \Nm(\rho) < \Nm(\beta)$ simultaneously across all three rings.
 \end{proof}
 
 By standard norm descent on $\Nm(\beta) \in \N$, Theorem~\ref{thm:euclid}(c) yields an extended Euclidean algorithm producing $g, u, v \in \Ocal_{t,c}$ with $g \mid a$, $g \mid b$, and $ua + vb = g$ (\texttt{bezoutQ}), from which every irreducible $\pi \in \Ocal_{t,c}$ is prime, every non-unit nonzero element admits an irreducible divisor, and coprime odd-power factorizations split cleanly:
@@ -240,6 +241,10 @@ Let $(t, c) \in \mathcal{P}$ and let $m = 2r + 1 \ge 1$ be odd (\texttt{coprimeQ
 \begin{proof}
 Part (a) follows by strong induction on $\Nm(C)$: factoring an irreducible $\pi \mid C$ transfers $\pi^m$ entirely into $A$ or $B$ by B\'ezout coprimality, and at the base case $\Nm(C) = 1$ the units $u_i \in \{\pm 1\}$ satisfy $u_i = u_i^m$ because $m$ is odd. For (b), dividing $x, y \neq 0$ by common irreducible divisors reduces to $\gcd_{\Ocal_{t,c}}(x, y) = 1$, where $x^m = y^m$ forces $x^m \in \Ocal_{t,c}^\times$, so $\Nm(x)^m = \Nm(y)^m = 1 \implies x, y \in \{\pm 1\}$, and $(\pm 1)^m = \pm 1$ forces $x = y$.
 \end{proof}
+
+\begin{remark}[Quantitative $15/16$ Remainder Bound]\label{rem:euclid-bound}
+To keep \texttt{Challenge.lean} purely equational without fractions, Theorem~\ref{thm:euclid}(c) (\texttt{chal\_thm1\_\allowbreak norm\_\allowbreak euclidean\_\allowbreak and\_units}) states the exact norm-Euclidean guarantee $0 \le \Nm(\rho) < \Nm(\beta)$, while the quantitative centered-rounding bound $16\Nm(\rho) \le 15\Nm(\beta)$ (uniform remainder factor $\le 15/16$) is formalized separately as \texttt{EuclideanCatalan.\allowbreak euclidean\_div\_\allowbreak fifteen\_sixteenths} in \texttt{EuclideanCatalan/Basic.lean}.
+\end{remark}
 
 \begin{proof}[Proof of Theorems~\ref{thm:units} and~\ref{thm:even-pell}]
 If $\alpha$ (or $\beta$) is a unit in $\varepsilon\alpha^m + \delta\beta^n = 1$ ($m, n \ge 2$), then $\varepsilon\alpha^m \in \{\pm 1\}$; the $+1$ branch gives $\beta^n = 0$ (impossible), while the $-1$ branch gives $\delta\beta^n = 2$, so $\Nm(\beta)^n = 4$, forcing $n = 2$ and $\Nm(\beta) = 2$.
@@ -284,6 +289,10 @@ Suppose $(t, c) \in \{(1, 2), (1, 3)\}$, and define the Lucas power-sum sequence
   Moreover, $(k - j)\binom{k - j - 1}{j - 1} = j\binom{k - j}{j}$ yields $(k - j)W(k, j) = k\binom{k - j}{j}$. For prime $k = p \ge 3$ and $1 \le j \le K$, $\gcd(p, p - j) = 1$ implies $p \mid W(p, j)$, while $W(p, 1) = p$. Subtracting $1$ from \eqref{eq:waring-expansion} at $k = p$ gives $0 = P_p(1, n) - 1 = -p n + p n^2 R$ for some $R \in \Z$, so $p n (n R - 1) = 0 \implies n R = 1$, contradicting $n \ge 2$. \qedhere
 \end{itemize}
 \end{proof}
+
+\begin{remark}[Relation to Balasubramanian and Pandey's Withdrawn Preprint]\label{rem:bp09}
+For odd prime exponents $p = q \ge 3$, the nonexistence of solutions (up to cyclotomic units in $\Z[\zeta_3]$) to $x^p - y^p = 1$ over imaginary quadratic fields of class number one was previously stated as Lemma~1 of Balasubramanian and Pandey \cite{BalasubramanianPandey2009} (a 2009 preprint withdrawn in 2015 due to an error elsewhere in the paper), using residue-field Frobenius congruences on the unit factor $x - y \in \Ocal_K^\times$. Theorem~\ref{thm:equal-odd} provides a self-contained, zero-division norm-gap and Lucas--Waring trace proof formalized in \texttt{Init}-only \texttt{Lean~4} across all odd exponents $2r + 1 \ge 3$ and signs $\varepsilon, \delta \in \{\pm 1\}$ over $\Ocal_{-2}$, $\Ocal_{-7}$, and $\Ocal_{-11}$.
+\end{remark}
 
 \section{Rational 2-Isogeny Descent and the Universal Chord Quartic}\label{sec:chord}
 
@@ -354,7 +363,7 @@ Suppose $\alpha^2 - \beta^3 = 1$ ($\varepsilon = +1, \delta = -1$) with $\alpha,
 \end{proof}
 
 \begin{remark}[{Rank-$1$ Rational Quadratic Twists over $\Ocal_{-7}$ and $(3, 2)$ over $\Z[\sqrt{-2}]$}]\label{rem:twists}
-In contrast to $1 + 2a^2 = w^3$ and $1 + 11a^2 = w^3$, the real-cube branch $\beta = u \in \Z$ of $\alpha^2 - \beta^3 = 1$ over $\Ocal_{-7}$ with $\Tr(\alpha) = 0$ ($\alpha = a(-1 + 2\omega_7) = a\sqrt{-7}$) reduces to $u^3 + 7a^2 = -1$ ($E: Y^2 = X^3 - 49$, Mordell--Weil rank $1$), whose integral points $u \in \{-2, -4, -22\}$ ($a \in \{\pm 1, \pm 3, \pm 39\}$) yield the six real-cube non-rational solutions in Table~\ref{tab:all-solutions}; similarly, $\alpha = u \in \Z$ in $\alpha^3 - \beta^2 = 1$ gives $(-3)^3 - (\pm 2\sqrt{-7})^2 = 1$ over $\Ocal_{-7}$ and $(-23)^3 - (\pm 78\sqrt{-2})^2 = 1$ over $\Z[\sqrt{-2}]$.
+In contrast to $1 + 2a^2 = w^3$ and $1 + 11a^2 = w^3$, the real-cube branch $\beta = u \in \Z$ of $\alpha^2 - \beta^3 = 1$ over $\Ocal_{-7}$ with $\Tr(\alpha) = 0$ ($\alpha = a(-1 + 2\omega_7) = a\sqrt{-7}$) reduces to $u^3 + 7a^2 = -1$ ($E: Y^2 = X^3 - 49$, Mordell--Weil rank $1$), whose integral points $u \in \{-2, -4, -22\}$ ($a \in \{\pm 1, \pm 3, \pm 39\}$) yield the six verified real-cube non-rational solutions in Table~\ref{tab:all-solutions}; similarly, $\alpha = u \in \Z$ in $\alpha^3 - \beta^2 = 1$ gives the verified solutions $(-3)^3 - (\pm 2\sqrt{-7})^2 = 1$ over $\Ocal_{-7}$ and $(-23)^3 - (\pm 78\sqrt{-2})^2 = 1$ over $\Z[\sqrt{-2}]$. Proving integral-point exhaustiveness on these rank-$1$ real-base Mordell twists is part of \texttt{ChThreeRingsResidualSpec} (Definition~\ref{def:residual-spec}).
 \end{remark}
 
 \section{Equal-Prime Difference Two and \texorpdfstring{$\{3, p\}$}{\{3, p\}} Power Squeezing}\label{sec:prime}
@@ -378,6 +387,14 @@ Since $(n_2^p - n_1^p)^2 > 8(n_2^p + n_1^p)$ for all $1 \le n_1 < n_2$ and $p \g
 \end{itemize}
 \end{proof}
 
+\begin{remark}[{Comparison with Patel's Lucas--Lehmer Approach and Primes $p \equiv 1 \pmod 4$ over $\Z[\sqrt{-2}]$}]\label{rem:patel}
+In the $s = -2$ branch of Theorem~\ref{thm:diff-two} over $\Z[\sqrt{-2}]$ ($\gamma_1 = -1 + m\theta$, $\gamma_2 = 1 + m\theta$, $\Nm(\gamma_2) = 1 + 2m^2$), the relation $\gamma_2^p - \gamma_1^p = 2$ with $\gamma_2^p = -\overline{\gamma_1^p}$ forces $\gamma_2^p = 1 + b\theta$ for some $b \in \Z$; taking norms yields the generalized Lebesgue--Ramanujan--Nagell equation
+\[
+  2b^2 + 1 = (1 + 2m^2)^p.
+\]
+Patel \cite[Theorem~1 and Section~7]{Patel2021} resolved $C_1 x^2 + C_2 = y^n$ for $2 \le C_1 \le 10$, $1 \le C_2 \le 80$ ($C_1 C_2 \not\equiv 7 \pmod 8$) by combining Lehmer-sequence factorization with the Bilu--Hanrot--Voutier primitive divisor theorem \cite{BHV2001}. Specialized to $(C_1, C_2) = (2, 1)$ ($c = 2$, $d = 1$, $h(\Q(\sqrt{-2})) = 1$), Conditions~(iii) and~(iv) of \cite[Theorem~1]{Patel2021} are vacuous and Condition~(ii) ($p = 7$, $y \in \{3, 5, 9\}$) fails directly, ruling out all odd primes $p > 5$ (including the residue class $p \equiv 1 \pmod 4$, $p > 5$, omitted from Theorem~\ref{thm:diff-two}(c)) and confirming $(|b|, y, p) = (11, 3, 5)$ ($m = \pm 1$) in the first row of \cite[Section~7]{Patel2021} as the unique nontrivial solution. Theorem~\ref{thm:diff-two} complements Patel's result by establishing in dependency-free \texttt{Init}-only \texttt{Lean~4} the exact range ($p \ge 5$ over $\Ocal_{-7}, \Ocal_{-11}$, and $p = 5$ or $p \equiv 3 \pmod 4$ over $\Z[\sqrt{-2}]$) settled purely via elementary $2$-adic binomial valuations without primitive-divisor or linear-forms-in-logarithms machinery.
+\end{remark}
+
 \begin{proof}[Proof of Theorem~\ref{thm:mixed-3p}]
 Suppose $\varepsilon\alpha^3 + \delta\beta^p = 1$ with $p = 2m + 1 \ge 5$ prime and $\gcd_{\Ocal_{t,c}}(\beta, 3) = 1$. Setting $\xi := \varepsilon\alpha$ and $\eta := (-\delta)\beta \neq 0$ gives $(\xi - 1)(\xi^2 + \xi + 1) = \eta^p$. Since $(\xi^2 + \xi + 1) - (\xi + 2)(\xi - 1) = 3$ and $\gcd_{\Ocal_{t,c}}(\eta^p, 3) = 1$, we have $\gcd_{\Ocal_{t,c}}(\xi - 1, \xi^2 + \xi + 1) = 1$, so by Lemma~\ref{lem:ufd}(a), $\xi - 1 = \gamma_1^p$ and $\xi^2 + \xi + 1 = \gamma_2^p$. Let $z := \xi - 1$, $r_1 := \Nm(\gamma_1) \ge 1$, $r_2 := \Nm(\gamma_2) \ge 1$, $M := \Nm(z) = r_1^p$, and $s := \Tr(z)$ ($s^2 \le 4M$). Taking norms of $\xi^2 + \xi + 1 = z^2 + 3z + 3$ yields
 \begin{equation}\label{eq:r2p-identity}
@@ -386,18 +403,43 @@ Suppose $\varepsilon\alpha^3 + \delta\beta^p = 1$ with $p = 2m + 1 \ge 5$ prime 
 If $r_1 = 1$, then $z \in \{\pm 1\}$; $z = -1$ gives $\xi = 0$ (contradiction), while $z = +1$ gives $r_2^p = 49$, impossible for $p \ge 5$. If $r_1 \ge 2$, set $R := r_1^2 \ge 4$ ($R^p = M^2$, $M \ge 32$). First, $r_2 \neq R$: otherwise $(3s + 3)M + 3s^2 + 9s + 9 = 0$, which fails for $s \ge -3$ by $M \ge 32$ and fails for $s \le -4$ via $4M \ge s^2$, giving $0 \le 3s^3 + 15s^2 + 36s + 36 = 3(s + 4)(s^2 + s + 8) - 60 \le -60$. Second, we show $(R - 1)^p < r_2^p < (R + 1)^p$: for $(p, r_1) \in \{(5, 2), (5, 3)\}$ this holds directly on $|s| \le 11$ and $|s| \le 31$, while for $m \ge 3$ or $r_1 \ge 4$, setting $K := r_1^m \ge 8$ ($M = r_1 K^2 \ge 128$, $R^{p-1} = K^4 \ge 16M$) gives $(R + 1)^p - R^p - 16M \ge 4K^4$, $R^p - (R - 1)^p \ge 3K^4$, and $\bigl(3s(M + 3)\bigr)^2 \le 36M(M + 3)^2 < \min\bigl((4K^4)^2, (3K^4 + 3M)^2\bigr)$, squeezing the integer $r_2 \neq R$ strictly between $R - 1$ and $R + 1$, contradiction.
 \end{proof}
 
-\section{Conditional Global Interface and Lean 4 Formalization}\label{sec:lean}
+\section{Conditional Global Interface, Open Conjectures, and Lean 4 Formalization}\label{sec:lean}
 
 \begin{definition}[Explicit Residual Specification; \texttt{ChThreeRingsResidualSpec}]\label{def:residual-spec}
-The proposition \texttt{ChThreeRingsResidualSpec} packages the three complementary higher-exponent and rank-$1$ rational-twist implications not already eliminated by Theorems~\ref{thm:units}--\ref{thm:classical-23}:
+The proposition \texttt{ChThreeRingsResidualSpec} packages the three complementary higher-exponent and low-exponent real-base rank-$1$ twist implications (for nonzero bases $\alpha, \beta \neq 0$ and $m, n \ge 2$) not already eliminated by Theorems~\ref{thm:units}--\ref{thm:classical-23}:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
-  \item over $\Z[\sqrt{-2}]$, non-unit classical solutions $\alpha^m - \beta^n = 1$ with $m \neq n$ and $(m, n) \neq (2, 3)$ lie in Table~\ref{tab:all-solutions} (namely $(\pm 11\theta, -3)$ at $(2, 5)$ and $(-23, \pm 78\theta)$, $(\pm\theta, \pm(1 \mp \theta))$ at $(3, 2)$);
-  \item over $\Ocal_{-7}$, classical solutions with $m \neq n$, $\neg(m = 2 \wedge n = 3 \wedge \ImPart(\beta) \neq 0)$, and $\neg(m = 3 \wedge n = 2 \wedge \ImPart(\alpha) \neq 0)$ lie in Table~\ref{tab:all-solutions};
-  \item over $\Ocal_{-11}$, classical solutions with $m \neq n$, $(m, n) \neq (2, 3)$, and $\neg(m = 3 \wedge n = 2 \wedge \ImPart(\alpha) \neq 0)$ lie in Table~\ref{tab:all-solutions}.
+  \item over $\Z[\sqrt{-2}]$, non-unit classical solutions $\alpha^m - \beta^n = 1$ with $m \neq n$ and $(m, n) \neq (2, 3)$ lie in Table~\ref{tab:all-solutions} (covering higher exponents together with $(3, 2)$, namely $(\pm 11\theta, -3)$ at $(2, 5)$ and $(-23, \pm 78\theta)$, $(\pm\theta, \pm(1 \mp \theta))$ at $(3, 2)$);
+  \item over $\Ocal_{-7}$, classical solutions with $m \neq n$, $\neg(m = 2 \wedge n = 3 \wedge \ImPart(\beta) \neq 0)$, and $\neg(m = 3 \wedge n = 2 \wedge \ImPart(\alpha) \neq 0)$---including the low-exponent real-base twists $(2, 3)$ with $\ImPart(\beta) = 0$ and $(3, 2)$ with $\ImPart(\alpha) = 0$ as well as higher exponents---lie in Table~\ref{tab:all-solutions};
+  \item over $\Ocal_{-11}$, classical solutions with $m \neq n$, $(m, n) \neq (2, 3)$, and $\neg(m = 3 \wedge n = 2 \wedge \ImPart(\alpha) \neq 0)$ (covering $(3, 2)$ with $\ImPart(\alpha) = 0$ and higher exponents) lie in Table~\ref{tab:all-solutions}.
 \end{enumerate}
 \end{definition}
 
-Theorem~\ref{thm:global} combines kernel-checked forward verification of all $34$ non-unit solutions and the infinite mixed family $(-1)^{2k+1} - (\pm\theta)^2 = 1$ with Theorems~\ref{thm:units}, \ref{thm:even-pell}, \ref{thm:equal-odd}, \ref{thm:chord}, and \ref{thm:classical-23} (discharging all unit/mixed branches, all $m = n \ge 2$ branches, all $(2, 3)$ branches in $\Ocal_{-2}$ and $\Ocal_{-11}$, and all non-real $(2, 3)/(3, 2)$ branches in $\Ocal_{-7}$ and $\Ocal_{-11}$) before invoking Definition~\ref{def:residual-spec} on the strict complement.
+Theorem~\ref{thm:global} combines unconditional kernel verification of the $34$ listed non-unit solutions and the classical mixed family $(-1)^{2k+1} - (\pm\theta)^2 = 1$ as verified solutions with Theorems~\ref{thm:units}, \ref{thm:even-pell}, \ref{thm:equal-odd}, \ref{thm:chord}, and \ref{thm:classical-23} (discharging all unit/mixed branches, all $m = n \ge 2$ branches, all nonzero-base $(2, 3)$ branches in $\Ocal_{-2}$ and $\Ocal_{-11}$, and all non-real $(2, 3)/(3, 2)$ branches in $\Ocal_{-7}$ and $\Ocal_{-11}$) before invoking \texttt{ChThreeRingsResidualSpec} (Definition~\ref{def:residual-spec}) on the strict complement to establish conditional global completeness across $\alpha, \beta \neq 0$ and $m, n \ge 2$. We now formulate the resulting global classification and the unified odd-odd deep-water regime across all class-number-one imaginary quadratic rings as two explicit conjectures.
+
+\begin{conjecture}[Global Classical Catalan Completeness over $\Ocal_{-2}$, $\Ocal_{-7}$, and $\Ocal_{-11}$]\label{conj:three-rings-global}
+The residual specification \texttt{ChThreeRingsResidualSpec} (Definition~\ref{def:residual-spec}) holds unconditionally. Equivalently, across all exponents $m, n \ge 2$ and all nonzero bases $\alpha, \beta \in \Ocal_d \setminus \{0\}$ ($d \in \{-2, -7, -11\}$), the classical Catalan equation $\alpha^m - \beta^n = 1$ holds if and only if $(m, n, \alpha, \beta)$ appears in Table~\ref{tab:all-solutions} (comprising the unique classical unit-base mixed family $(-1)^{2k+1} - (\pm\sqrt{-2})^2 = 1$ for $k \ge 1$ in $\Z[\sqrt{-2}]$ together with $10$, $14$, and $10$ verified non-unit solutions in $\Ocal_{-2}$, $\Ocal_{-7}$, and $\Ocal_{-11}$, respectively).
+\end{conjecture}
+
+\begin{conjecture}[Nonexistence of Non-Unit Odd-Odd Catalan Solutions over Class-Number-One Imaginary Quadratic Rings]\label{conj:heegner-odd-odd}
+Let $K = \Q(\sqrt{d})$ be any of the nine Stark--Heegner imaginary quadratic fields of class number $h(K) = 1$,
+\[
+  d \in \{-1,\; -2,\; -3,\; -7,\; -11,\; -19,\; -43,\; -67,\; -163\},
+\]
+containing the five norm-Euclidean rings $d \in \{-3, -1, -2, -7, -11\}$ as its Euclidean core. For all integers $k, \ell \ge 1$, all signs $\varepsilon, \delta \in \{+1, -1\}$, and all nonzero elements $\alpha, \beta \in \Ocal_K \setminus \{0\}$ not both lying in $\Ocal_K^\times$,
+\[
+  \varepsilon \alpha^{2k+1} + \delta \beta^{2\ell+1} \neq 1
+\]
+(equivalently, $A^{2k+1} - B^{2\ell+1} \neq 1$ for all non-units $A, B \in \Ocal_K \setminus (\Ocal_K^\times \cup \{0\})$). In particular, for the eight non-Eisenstein fields $d \in \{-1, -2, -7, -11, -19, -43, -67, -163\}$ (where $|\Ocal_K^\times| \in \{2, 4\}$ excludes pure-unit solutions), the odd-odd signed Catalan equation $\varepsilon \alpha^{2k+1} + \delta \beta^{2\ell+1} = 1$ admits \emph{no nonzero solutions whatsoever} in $\Ocal_K \setminus \{0\}$.
+\end{conjecture}
+
+\begin{remark}[Sharpness of the Odd-Odd Condition and Computational Verification]\label{rem:odd-odd-sharpness}
+Restricting $m, n \ge 3$ in Conjecture~\ref{conj:heegner-odd-odd} to \emph{odd-odd} pairs is strictly necessary across the nine rings:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+  \item when one exponent is even, ramification $9 = (1 + 2\zeta_3)^4$ in $\Ocal_{-3}$ produces the non-unit $(4, 3)$ classical solutions $(\pm(1 + 2\zeta_3))^4 - (2\zeta_3^j)^3 = 1$ \cite{Xie2026Eisenstein};
+  \item when both exponents are even with plus signs, $\Ocal_{-7}$ admits the coprime non-unit $(4, 4)$ quartic solutions $(\pm\omega_7)^4 + (\pm(1 - \omega_7))^4 = (2 - 3\omega_7) + (-1 + 3\omega_7) = 1$ of norm $\Nm(\omega_7) = \Nm(1 - \omega_7) = 2$.
+\end{enumerate}
+For odd-odd exponents $(2k+1, 2\ell+1)$ ($k, \ell \ge 1$), signs absorb into the bases via $(\varepsilon\alpha)^{2k+1} - (-\delta\beta)^{2\ell+1} = 1$, mixed unit/non-unit solutions are algebraically excluded across all nine rings because $\Nm(1 - u) \in \{0, 1, 3, 4\}$ for $u \in \Ocal_K^\times$ cannot equal $\Nm(\beta)^{2\ell+1}$ ($\Nm(\beta) \ge 2$, $2\ell+1 \ge 3$), and the equal-exponent diagonal $k = \ell$ over $d \in \{-3, -1, -2, -7, -11\}$ is unconditionally resolved by \cite{Xie2026Eisenstein,Xie2026Gaussian} and Theorem~\ref{thm:equal-odd}. For $k \neq \ell$, Mih\u{a}ilescu's real-conjugation cyclotomic descent over $\Z$ \cite{Mihailescu2004} faces a genuine obstruction because complex conjugation does not fix $\Q(\sqrt{d})$. Exhaustive search (\texttt{verify\_euclidean\_catalan.py}) verifies Conjecture~\ref{conj:heegner-odd-odd} across all $169{,}208$ non-unit elements with $2 \le \Nm(\alpha) \le 10^4$ in the nine rings up to $\Nm(\alpha)^{2k+1} \le 10^{18}$.
+\end{remark}
 
 \begin{table}[htbp]
 \centering
@@ -408,12 +450,12 @@ Theorem~\ref{thm:global} combines kernel-checked forward verification of all $34
 \toprule
 \textbf{Module File} & \textbf{Verified Mathematical Contents (\texttt{Init} Only, Zero \texttt{sorry})} \\
 \midrule
-\texttt{Challenge.lean} & Standalone $224$-line specification (zero division/modulo) of \texttt{chal\_thm1}--\texttt{chal\_thm9} \\
-\texttt{EuclideanCatalan/Basic.lean} & Parametric $\Ocal_{t,c}$, Euclidean division ($\le 15/16$), B\'ezout GCD, UFD odd-power splitting (Thm.~\ref{thm:euclid}) \\
-\texttt{EuclideanCatalan/UnitsEvenEqualOdd.lean} & Unit/mixed trichotomy, even-even vs.\ Pell, Lucas--Waring trace elimination (Thms.~\ref{thm:units}--\ref{thm:equal-odd}) \\
-\texttt{EuclideanCatalan/ChordAndTwoThree.lean} & Rational $2$-isogeny descent on $V^2 = U^3 + \sigma Z^6$, universal chord quartic, $(2, 3)$ (Thms.~\ref{thm:chord}--\ref{thm:classical-23}) \\
+\texttt{Challenge.lean} & Standalone specification (zero division/modulo) of \texttt{chal\_thm1}--\texttt{chal\_thm9} \\
+\texttt{EuclideanCatalan/Basic.lean} & Parametric $\Ocal_{t,c}$, Euclidean division ($0 \le \Nm(\rho) < \Nm(\beta)$, Thm.~\ref{thm:euclid}; separate $15/16$ bound \texttt{euclidean\_div\_fifteen\_sixteenths}), B\'ezout GCD, UFD splitting \\
+\texttt{EuclideanCatalan/UnitsEvenEqualOdd.lean} & Classical/signed unit-base scope, even-even vs.\ Pell, Lucas--Waring trace elimination (Thms.~\ref{thm:units}--\ref{thm:equal-odd}) \\
+\texttt{EuclideanCatalan/ChordAndTwoThree.lean} & Rational $2$-isogeny descent on $V^2 = U^3 + \sigma Z^6$, universal chord quartic, nonzero-base $(2, 3)$ (Thms.~\ref{thm:chord}--\ref{thm:classical-23}) \\
 \texttt{EuclideanCatalan/PrimeBranches.lean} & $\gamma_2^p - \gamma_1^p = 2$ across all $3$ rings and $\{3, p\}$ consecutive power squeezing (Thms.~\ref{thm:diff-two}--\ref{thm:mixed-3p}) \\
-\texttt{EuclideanCatalan/MainTheorems.lean} & Unconditional verification of all $34$ solutions + infinite family and conditional completeness (Thm.~\ref{thm:global}) \\
+\texttt{EuclideanCatalan/MainTheorems.lean} & Verification of the $34$ solutions + mixed family, and conditional completeness under \texttt{ChThreeRingsResidualSpec} (Thm.~\ref{thm:global}) \\
 \texttt{Solution.lean} / \texttt{AuditAxioms.lean} & Standalone Comparator bridge (not importing \texttt{Challenge}) and \texttt{\#print axioms} audit \\
 \bottomrule
 \end{tabular}
@@ -425,6 +467,15 @@ All nine theorems in \texttt{Solution.lean} compile cleanly under \texttt{leanpr
 \textbf{Data and Code Availability:} The complete \texttt{Lean~4} formalization, \texttt{Comparator} configuration, and auxiliary verification script are publicly archived under the MIT License at \expandafter\url\expandafter{\RepoURL} (Zenodo \texttt{DOI:10.5281/zenodo.25725930}; Hexagon preprint \texttt{hexagon:2612.10561}).
 
 \begin{thebibliography}{99}\small
+\bibitem{BalasubramanianPandey2009}
+R.~Balasubramanian and P.~P.~Pandey, Catalan's conjecture over number fields, arXiv preprint \texttt{arXiv:0901.4305} (2009; withdrawn 2015), \url{https://arxiv.org/abs/0901.4305}.
+
+\bibitem{BalasubramanianPandey2011}
+R.~Balasubramanian and P.~P.~Pandey, Catalan's equation for even primes over quadratic fields, arXiv preprint \texttt{arXiv:1112.2688v3} (2011; rev.\ 2015), \url{https://arxiv.org/abs/1112.2688}.
+
+\bibitem{BHV2001}
+Yu.~Bilu, G.~Hanrot, and P.~M.~Voutier, Existence of primitive divisors of Lucas and Lehmer numbers, \emph{J.\ Reine Angew.\ Math.} \textbf{539} (2001), 75--122.
+
 \bibitem{Catalan1844}
 E.~Catalan, Note extraite d'une lettre adress\'ee \`a l'\'editeur, \emph{J.\ Reine Angew.\ Math.} \textbf{27} (1844), 192.
 
@@ -448,6 +499,9 @@ P.~Mih\u{a}ilescu, Primary cyclotomic units and a proof of Catalan's conjecture,
 
 \bibitem{Nagell1921}
 T.~Nagell, Des \'equations ind\'etermin\'ees $x^2 + x + 1 = y^n$ et $x^2 + x + 1 = 3y^n$, \emph{Norsk Mat.\ Forenings Skr.} (1) \textbf{2} (1921), 1--14.
+
+\bibitem{Patel2021}
+V.~Patel, A Lucas--Lehmer approach to generalised Lebesgue--Ramanujan--Nagell equations, \emph{Ramanujan J.} \textbf{56} (2021), 585--596, \texttt{DOI:10.1007/s11139-021-00408-9}.
 
 \bibitem{Tijdeman1976}
 R.~Tijdeman, On the equation of Catalan, \emph{Acta Arith.} \textbf{29} (1976), 197--209.

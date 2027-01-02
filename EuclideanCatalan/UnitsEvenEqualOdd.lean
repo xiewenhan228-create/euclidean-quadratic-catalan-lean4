@@ -9,7 +9,8 @@ public import EuclideanCatalan.Basic
 
 Unconditional proofs of Theorems 1.2, 1.3, and 1.4 across the three norm-Euclidean
 imaginary quadratic rings `ℤ[√-2]`, `ℤ[(1 + √-7)/2]`, and `ℤ[(1 + √-11)/2]`:
-- `thm2_unit_and_mixed_trichotomy`: Complete unit and mixed unit/non-unit solution trichotomy;
+- `thm2_unit_and_mixed_trichotomy`: Unit-base classification for classical `α^m - β^n = 1` in `ℤ[√-2]`
+  and unit-base exclusion for signed `ε α^m + δ β^n = 1` (`ε, δ ∈ {±1}`) in `ℤ[ω₇]` and `ℤ[ω₁₁]`;
 - `thm3_even_even_and_pell_dichotomy`: Classical even-even impossibility vs plus-signed Pell infinitude;
 - `thm4_no_equal_odd_signed_catalan`: Equal odd exponents `ε α^(2r+1) + δ β^(2r+1) ≠ 1` via
   norm-gap inequality (`norm γ₂ ≠ norm γ₁`) and Lucas-Waring trace divisibility (`norm γ₂ = norm γ₁`).
@@ -19,7 +20,7 @@ namespace EuclideanCatalan
 
 open QInt
 
-/-! ### Section 1: Unit & Mixed Solution Trichotomy (Theorem 1.2) -/
+/-! ### Section 1: Unit-Base Classification Across Classical and Signed Scopes (Theorem 1.2) -/
 
 theorem param_sqrt2 : IsThreeRingParam 0 2 := .inl ⟨rfl, rfl⟩
 theorem param_omega7 : IsThreeRingParam 1 2 := .inr (.inl ⟨rfl, rfl⟩)

@@ -535,10 +535,13 @@ theorem nearest_even_quot (S M : Int) (hM : 1 ≤ M) :
   have hdiff : S - 2 * M * q = rem - M := by dsimp [q, rem]; grind
   exact int_sq_le_of_abs_le (x := S - 2 * M * q) (M := M) (by omega) (by omega) (by omega)
 
-/-- **Norm-Euclidean Division Algorithm** across all three rings `IsThreeRingParam t c`. -/
-theorem euclidean_div {t c : Int} (hP : IsThreeRingParam t c)
+/-- **Quantitative Centered Norm-Euclidean Bound (`15/16`)** across all three rings
+    `IsThreeRingParam t c`: produces quotient `κ` and remainder `ρ` satisfying `0 ≤ norm ρ`,
+    `16 * norm ρ ≤ 15 * norm β`, and hence `norm ρ < norm β`. -/
+theorem euclidean_div_fifteen_sixteenths {t c : Int} (hP : IsThreeRingParam t c)
     (α β : QInt t c) (hβ : β ≠ 0) :
-    ∃ κ ρ : QInt t c, α = β * κ + ρ ∧ 0 ≤ norm ρ ∧ norm ρ < norm β := by
+    ∃ κ ρ : QInt t c, α = β * κ + ρ ∧ 0 ≤ norm ρ ∧
+      16 * norm ρ ≤ 15 * norm β ∧ norm ρ < norm β := by
   let M := norm β
   have hM : 1 ≤ M := norm_pos hP hβ
   let γ := α * conj β
@@ -547,36 +550,46 @@ theorem euclidean_div {t c : Int} (hP : IsThreeRingParam t c)
   obtain ⟨q0, hq0⟩ := nearest_even_quot (2 * γ.re + t * r1) M hM
   let κ : QInt t c := ⟨q0, q1⟩
   let ρ : QInt t c := α - β * κ
-  refine ⟨κ, ρ, ?_, norm_nonneg hP ρ, ?_⟩
-  · dsimp [ρ]; apply QInt.ext <;> simp <;> omega
-  · have hρβ : ρ * conj β = ⟨γ.re - M * q0, r1⟩ := by
-      have h1 : ρ * conj β = α * conj β - (β * conj β) * κ := by
-        dsimp [ρ]; rw [sub_mul, mul_assoc, mul_comm κ (conj β), ← mul_assoc]
-      rw [h1, mul_conj β]
-      apply QInt.ext <;> simp [γ, M, κ, r1] <;> grind
-    have h16_id : 16 * M * norm ρ =
-        4 * ((2 * γ.re + t * r1 - 2 * M * q0) * (2 * γ.re + t * r1 - 2 * M * q0)) +
-        (4 * c - t * t) * (4 * (r1 * r1)) := by
-      have hnm : norm (ρ * conj β) = norm ρ * M := by rw [norm_mul, norm_conj]
-      have h4 := four_mul_norm (ρ * conj β)
-      rw [hnm, hρβ] at h4
-      unfold trace at h4; simp at h4
-      grind
-    have hD := disc_bounds_of_param hP
-    have hterm1 : 4 * ((2 * γ.re + t * r1 - 2 * M * q0) * (2 * γ.re + t * r1 - 2 * M * q0)) ≤
-        4 * (M * M) := Int.mul_le_mul_of_nonneg_left hq0 (by decide)
-    have hterm2 : (4 * c - t * t) * (4 * (r1 * r1)) ≤ 11 * (M * M) :=
-      Int.mul_le_mul hD.2 hq1 (by have := int_sq_nonneg r1; omega) (by decide)
-    have h15 : 16 * M * norm ρ ≤ 15 * (M * M) := by omega
-    have hMM_pos : 0 < M * M := Int.mul_pos (by omega) (by omega)
-    have hlt16 : 16 * M * norm ρ < 16 * (M * M) := by omega
-    by_contra hge
-    have hgeM : M ≤ norm ρ := by omega
-    have := Int.mul_le_mul_of_nonneg_left hgeM (by omega : 0 ≤ 16 * M)
-    have h16MM : 16 * M * M = 16 * (M * M) := by grind
+  have hdiv : α = β * κ + ρ := by
+    dsimp [ρ]; apply QInt.ext <;> simp <;> omega
+  have hρβ : ρ * conj β = ⟨γ.re - M * q0, r1⟩ := by
+    have h1 : ρ * conj β = α * conj β - (β * conj β) * κ := by
+      dsimp [ρ]; rw [sub_mul, mul_assoc, mul_comm κ (conj β), ← mul_assoc]
+    rw [h1, mul_conj β]
+    apply QInt.ext <;> simp [γ, M, κ, r1] <;> grind
+  have h16_id : 16 * M * norm ρ =
+      4 * ((2 * γ.re + t * r1 - 2 * M * q0) * (2 * γ.re + t * r1 - 2 * M * q0)) +
+      (4 * c - t * t) * (4 * (r1 * r1)) := by
+    have hnm : norm (ρ * conj β) = norm ρ * M := by rw [norm_mul, norm_conj]
+    have h4 := four_mul_norm (ρ * conj β)
+    rw [hnm, hρβ] at h4
+    unfold trace at h4; simp at h4
+    grind
+  have hD := disc_bounds_of_param hP
+  have hterm1 : 4 * ((2 * γ.re + t * r1 - 2 * M * q0) * (2 * γ.re + t * r1 - 2 * M * q0)) ≤
+      4 * (M * M) := Int.mul_le_mul_of_nonneg_left hq0 (by decide)
+  have hterm2 : (4 * c - t * t) * (4 * (r1 * r1)) ≤ 11 * (M * M) :=
+    Int.mul_le_mul hD.2 hq1 (by have := int_sq_nonneg r1; omega) (by decide)
+  have h15M : 16 * M * norm ρ ≤ 15 * (M * M) := by omega
+  have hle15 : 16 * norm ρ ≤ 15 * M := by
+    by_contra hgt
+    have hge1 : 15 * M + 1 ≤ 16 * norm ρ := by omega
+    have hmul := Int.mul_le_mul_of_nonneg_left hge1 (by omega : 0 ≤ M)
+    have h_lhs : M * (15 * M + 1) = 15 * (M * M) + M := by grind
+    have h_rhs : M * (16 * norm ρ) = 16 * M * norm ρ := by grind
     omega
+  refine ⟨κ, ρ, hdiv, norm_nonneg hP ρ, hle15, by omega⟩
 
-/-- **Theorem 1.1 (Unconditional)**: Norm multiplicativity, units `{±1}`, and Euclidean division. -/
+/-- **Norm-Euclidean Division Algorithm** across all three rings `IsThreeRingParam t c`,
+    guaranteeing a remainder `ρ` of nonnegative norm strictly below the divisor norm. -/
+theorem euclidean_div {t c : Int} (hP : IsThreeRingParam t c)
+    (α β : QInt t c) (hβ : β ≠ 0) :
+    ∃ κ ρ : QInt t c, α = β * κ + ρ ∧ 0 ≤ norm ρ ∧ norm ρ < norm β := by
+  obtain ⟨κ, ρ, hdiv, hnn, _, hlt⟩ := euclidean_div_fifteen_sixteenths hP α β hβ
+  exact ⟨κ, ρ, hdiv, hnn, hlt⟩
+
+/-- **Theorem 1.1 (Unconditional)**: Norm multiplicativity, units `{±1}`, and Euclidean division
+    guaranteeing `0 ≤ norm ρ ∧ norm ρ < norm β` (derived from `euclidean_div_fifteen_sixteenths`). -/
 theorem thm1_norm_euclidean_and_units {t c : Int} (hP : IsThreeRingParam t c) :
     (∀ x y : QInt t c, norm (x * y) = norm x * norm y) ∧
     (∀ u : QInt t c, IsUnitQ u ↔ (u = 1 ∨ u = -1)) ∧
